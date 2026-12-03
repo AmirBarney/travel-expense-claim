@@ -1,0 +1,328 @@
+{
+  "items": [
+    {
+      "claim_id": "C08",
+      "missing_fact": "Receipt or merchant payment evidence is missing",
+      "next_action": "Supply matching receipt and settled merchant payment evidence",
+      "owner": "claim administrator",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C08-evidence",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C08",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Receipt or merchant payment evidence is missing"
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "missing_fact": "Awaiting complete evidence and authorized review decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C08-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C08",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting complete evidence and authorized review decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C10",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C10-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C10",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C112",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C112-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C112",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C113",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C113-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C113",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C114",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C114-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C114",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C116",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C116-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C116",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C13",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C13-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C13",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C18",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C18-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C18",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C22",
+      "missing_fact": "No applicable EUR conversion rate",
+      "next_action": "Supply Finance rate for the payment date and currency",
+      "owner": "Finance",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C22-fx",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C22",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "No applicable EUR conversion rate"
+        }
+      ]
+    },
+    {
+      "claim_id": "C22",
+      "missing_fact": "Awaiting complete evidence and authorized review decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C22-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C22",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting complete evidence and authorized review decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C23",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C23-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C23",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C25",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C25-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C25",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C26",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C26-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C26",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    }
+  ],
+  "organization": "one item per subject/missing fact, grouped by claim owner",
+  "partial_response": "evidence updates the item but the claim stays held until all linked items close"
+}

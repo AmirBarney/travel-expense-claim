@@ -1,0 +1,11 @@
+artifacts/source-cache/
+**/__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+credentials*.json
+service-account*.json

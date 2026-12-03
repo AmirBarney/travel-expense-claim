@@ -1,0 +1,2191 @@
+{
+  "items": [
+    {
+      "claim_id": "C01",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C01-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C01",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "missing_fact": "Receipt or merchant payment evidence is missing",
+      "next_action": "Supply matching receipt and settled merchant payment evidence",
+      "owner": "claim administrator",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C08-evidence",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C08",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Receipt or merchant payment evidence is missing"
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "missing_fact": "Awaiting complete evidence and authorized review decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C08-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C08",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting complete evidence and authorized review decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C10",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C10-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C10",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C108",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C108-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C108",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C109",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C109-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C109",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C112",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C112-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C112",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C113",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C113-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C113",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C114",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C114-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C114",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C115",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C115-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C115",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C116",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C116-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C116",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C120",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C120-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C120",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C13",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C13-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C13",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C18",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C18-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C18",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C19",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C19-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C19",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C20",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C20-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C20",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C22",
+      "missing_fact": "No applicable EUR conversion rate",
+      "next_action": "Supply Finance rate for the payment date and currency",
+      "owner": "Finance",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C22-fx",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C22",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "No applicable EUR conversion rate"
+        }
+      ]
+    },
+    {
+      "claim_id": "C22",
+      "missing_fact": "Awaiting complete evidence and authorized review decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C22-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C22",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting complete evidence and authorized review decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C23",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C23-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C23",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C25",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C25-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C25",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C26",
+      "missing_fact": "Awaiting supplied authorization decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C26-review",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C26",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Awaiting supplied authorization decisions"
+        }
+      ]
+    },
+    {
+      "claim_id": "C27",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C27-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C27",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C28",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C28-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C28",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C29",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C29-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C29",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C30",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C30-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C30",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C31",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C31-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C31",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C32",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C32-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C32",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C33",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C33-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C33",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C34",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C34-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C34",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C35",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C35-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C35",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C36",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C36-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C36",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C37",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C37-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C37",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C38",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C38-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C38",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C39",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C39-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C39",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C40",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C40-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C40",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C41",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C41-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C41",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C42",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C42-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C42",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C43",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C43-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C43",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C44",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C44-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C44",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C45",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C45-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C45",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C46",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C46-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C46",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C47",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C47-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C47",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C48",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C48-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C48",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C49",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C49-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C49",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C50",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C50-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C50",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C51",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C51-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C51",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C52",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C52-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C52",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C53",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C53-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C53",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C54",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C54-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C54",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C55",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C55-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C55",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C56",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C56-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C56",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C57",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C57-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C57",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C58",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C58-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C58",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C59",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C59-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C59",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C60",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C60-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C60",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C61",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C61-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C61",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C62",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C62-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C62",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C63",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C63-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C63",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C64",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C64-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C64",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C65",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C65-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C65",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C66",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C66-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C66",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C67",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C67-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C67",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C68",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C68-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C68",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C69",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C69-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C69",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C70",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C70-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C70",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C71",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C71-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C71",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C72",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C72-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C72",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C73",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C73-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C73",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C74",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C74-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C74",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C75",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C75-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C75",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C76",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C76-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C76",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C77",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C77-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C77",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C78",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C78-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C78",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C79",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C79-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C79",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C80",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C80-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C80",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C81",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C81-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C81",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C82",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C82-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C82",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C83",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C83-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C83",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C84",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C84-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C84",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C85",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C85-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C85",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C86",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C86-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C86",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C87",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C87-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C87",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C88",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C88-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C88",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C89",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C89-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C89",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C90",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C90-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C90",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C91",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C91-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C91",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C92",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C92-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C92",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C93",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C93-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C93",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C94",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C94-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C94",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C95",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C95-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C95",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C96",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C96-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C96",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C97",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C97-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C97",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C98",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C98-overpayment",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "C98",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation"
+        }
+      ]
+    },
+    {
+      "claim_id": "TC019",
+      "missing_fact": "Confirmed cancellation affects a claim or request without a Finance disposition",
+      "next_action": "Confirm cancellation, refund, or other financial resolution for the linked obligation",
+      "owner": "Finance",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-TC019-finance",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "TC019",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Confirmed cancellation affects a claim or request without a Finance disposition"
+        }
+      ]
+    },
+    {
+      "claim_id": "TC121",
+      "missing_fact": "Confirmed cancellation affects a claim or request without a Finance disposition",
+      "next_action": "Confirm cancellation, refund, or other financial resolution for the linked obligation",
+      "owner": "Finance",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-TC121-finance",
+      "source_ids": [
+        "SRC-registers",
+        "SRC-initial_claims"
+      ],
+      "status": "open",
+      "subject_id": "TC121",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Confirmed cancellation affects a claim or request without a Finance disposition"
+        }
+      ]
+    }
+  ],
+  "organization": "one item per subject/missing fact, grouped by claim owner",
+  "partial_response": "evidence updates the item but the claim stays held until all linked items close"
+}

@@ -1,0 +1,122 @@
+claim_id,revision,trip_id,status,allowed_cents,paid_cents,balance_cents,next_owner,reason
+C01,1,T01,held,10000,20000,-10000,claim administrator,Overpayment requires Finance reconciliation
+C02,1,T02,closed-reimbursed,54000,54000,0,,Evidence matched and converted at the supplied Finance rate
+C03,1,T03,closed-reimbursed,20000,20000,0,,Evidence matched and converted at the supplied Finance rate
+C04,1,T04,closed-reimbursed,10000,10000,0,,Evidence matched and converted at the supplied Finance rate
+C05,1,T05,closed-reimbursed,100000,100000,0,,Evidence matched and converted at the supplied Finance rate
+C06,1,T06,closed-reimbursed,100001,100001,0,,Evidence matched and converted at the supplied Finance rate
+C07,1,T07,ready,36000,30000,6000,claim administrator,Evidence matched and converted at the supplied Finance rate
+C08,1,T08,held,,0,,claim administrator,Awaiting complete evidence and authorized review decisions
+C09,2,T09B,closed-reimbursed,8000,8000,0,,Evidence matched and converted at the supplied Finance rate
+C10,1,T10,held,9000,0,9000,claim administrator,Awaiting supplied authorization decisions
+C100,1,T100,closed-reimbursed,100000,100000,0,,Evidence matched and converted at the supplied Finance rate
+C101,1,T101,closed-reimbursed,100001,100001,0,,Evidence matched and converted at the supplied Finance rate
+C102,1,T102,closed-reimbursed,14999,14999,0,,Evidence matched and converted at the supplied Finance rate
+C103,1,T103,closed-reimbursed,15000,15000,0,,Evidence matched and converted at the supplied Finance rate
+C104,1,T104,ready,15001,15000,1,claim administrator,Evidence matched and converted at the supplied Finance rate
+C105,1,T105,closed-reimbursed,3999,3999,0,,Evidence matched and converted at the supplied Finance rate
+C106,1,T106,closed-reimbursed,4000,4000,0,,Evidence matched and converted at the supplied Finance rate
+C107,1,T107,ready,4001,4000,1,claim administrator,Evidence matched and converted at the supplied Finance rate
+C108,1,T108,held,104,208,-104,claim administrator,Overpayment requires Finance reconciliation
+C109,1,T109,held,104,208,-104,claim administrator,Overpayment requires Finance reconciliation
+C11,1,T11,closed-reimbursed,6000,6000,0,,Evidence matched and converted at the supplied Finance rate
+C110,1,T110,closed-reimbursed,2500,2500,0,,Evidence matched and converted at the supplied Finance rate
+C111,1,T111,closed-reimbursed,2500,2500,0,,Evidence matched and converted at the supplied Finance rate
+C112,1,T112,held,2500,0,2500,claim administrator,Awaiting supplied authorization decisions
+C113,1,T113,held,2500,0,2500,claim administrator,Awaiting supplied authorization decisions
+C114,1,T114,held,2000,0,2000,claim administrator,Awaiting supplied authorization decisions
+C115,1,T115,held,0,1500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C116,1,T116,held,4500,0,4500,claim administrator,Awaiting supplied authorization decisions
+C117,1,T117,closed-no-payment,0,0,0,,Category entertainment is excluded by policy
+C118,1,T118,closed-no-payment,0,0,0,,Category personal is excluded by policy
+C119,1,T119,ready,100001,0,100001,claim administrator,Evidence matched and converted at the supplied Finance rate
+C12,2,T12,closed-reimbursed,7000,7000,0,,Finance exception retained: Employee documented delayed access during client emergency
+C120,1,T120,held,5000,7500,-2500,claim administrator,Overpayment requires Finance reconciliation
+C121,2,T121,closed-reimbursed,2000,2000,0,,Finance exception retained: Confirmed cancellation leaves a supported non-refundable business cost of EUR 20.00
+C13,1,T13,held,5000,0,5000,claim administrator,Awaiting supplied authorization decisions
+C14,1,T14,ready,4000,0,4000,claim administrator,Evidence matched and converted at the supplied Finance rate
+C15,1,T15,closed-no-payment,0,0,0,,Category personal is excluded by policy
+C16,1,T16,closed-reimbursed,10000,10000,0,,Evidence matched and converted at the supplied Finance rate
+C17,1,T17,closed-reimbursed,10000,10000,0,,Evidence matched and converted at the supplied Finance rate
+C18,2,T18B,held,10000,10000,0,claim administrator,Awaiting supplied authorization decisions
+C19,3,T19,held,8000,10000,-2000,claim administrator,Overpayment requires Finance reconciliation
+C20,1,T20,held,10000,11000,-1000,claim administrator,Overpayment requires Finance reconciliation
+C21,1,T21,ready,8000,0,8000,claim administrator,Evidence matched and converted at the supplied Finance rate
+C22,1,T22,held,,0,,claim administrator,Awaiting complete evidence and authorized review decisions
+C23,1,T23,held,17000,0,17000,claim administrator,Awaiting supplied authorization decisions
+C24,1,T03,ready,20000,5000,15000,claim administrator,Evidence matched and converted at the supplied Finance rate
+C25,1,T25,held,10000,0,10000,claim administrator,Awaiting supplied authorization decisions
+C26,1,T26,held,10000,0,10000,claim administrator,Awaiting supplied authorization decisions
+C27,1,T27,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C28,1,T28,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C29,1,T29,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C30,1,T30,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C31,1,T31,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C32,1,T32,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C33,1,T33,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C34,1,T34,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C35,1,T35,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C36,1,T36,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C37,1,T37,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C38,1,T38,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C39,1,T39,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C40,1,T40,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C41,1,T41,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C42,1,T42,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C43,1,T43,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C44,1,T44,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C45,1,T45,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C46,1,T46,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C47,1,T47,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C48,1,T48,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C49,1,T49,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C50,1,T50,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C51,1,T51,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C52,1,T52,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C53,1,T53,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C54,1,T54,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C55,1,T55,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C56,1,T56,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C57,1,T57,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C58,1,T58,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C59,1,T59,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C60,1,T60,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C61,1,T61,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C62,1,T62,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C63,1,T63,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C64,1,T64,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C65,1,T65,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C66,1,T66,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C67,1,T67,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C68,1,T68,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C69,1,T69,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C70,1,T70,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C71,1,T71,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C72,1,T72,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C73,1,T73,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C74,1,T74,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C75,1,T75,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C76,1,T76,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C77,1,T77,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C78,1,T78,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C79,1,T79,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C80,1,T80,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C81,1,T81,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C82,1,T82,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C83,1,T83,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C84,1,T84,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C85,1,T85,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C86,1,T86,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C87,1,T87,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C88,1,T88,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C89,1,T89,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C90,1,T90,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C91,1,T91,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C92,1,T92,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C93,1,T93,held,2000,3500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C94,1,T94,held,2500,4500,-2000,claim administrator,Overpayment requires Finance reconciliation
+C95,1,T95,held,4000,5500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C96,1,T96,held,3500,6500,-3000,claim administrator,Overpayment requires Finance reconciliation
+C97,1,T97,held,6000,7500,-1500,claim administrator,Overpayment requires Finance reconciliation
+C98,1,T98,held,5000,8500,-3500,claim administrator,Overpayment requires Finance reconciliation
+C99,1,T99,closed-reimbursed,99999,99999,0,,Evidence matched and converted at the supplied Finance rate
