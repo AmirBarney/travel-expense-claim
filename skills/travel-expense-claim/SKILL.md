@@ -29,6 +29,9 @@ python skills/travel-expense-claim/claim_tool.py verify artifacts/runs/<run-id>
 - Keep Finance activity IDs in `admitted_event_ids`; keep cancellation activity IDs only inside cancellation records.
 - Create one repair item per subject and missing fact. A partial evidence response updates that item, but the claim remains held until every linked item is closed.
 - Reconcile settled transfers minus linked confirmed refunds. An accepted or dispatched request is not a payment. Corrections after dispatch require Finance disposition before closure.
+- Apply the supplied calendar-month filing deadline, destination/category caps and Finance FX rates; preserve a recorded exception rather than silently widening a cap or deadline.
+- Validate each decision against the People authority register, support combined role decisions, distinguish approve/return/reject, and require director approval only when the current obligation is strictly above EUR 1,000.
+- Reconcile accepted, failed, retry-authorized, cancellation-requested, cancelled, refund and resolution Finance events without treating failed or accepted activity as settled. A confirmed cancellation with no claim remains no-financial-effect; a claim-affecting cancellation needs matching Finance disposition.
 
 ## Outputs and handoff
 
