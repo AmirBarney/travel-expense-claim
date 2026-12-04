@@ -3,7 +3,7 @@
   "checkpoint_id": "01M8ZAWVAK2TTCADH9ADTTVJHB",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 5,
+  "checkpoints_count": 7,
   "files_touched": [
     ".planning/2026-12-03-build-travel-expense-claim/progress.md",
     ".planning/2026-12-03-build-travel-expense-claim/task_plan.md",
@@ -33,24 +33,31 @@
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
       "prompt": "/0/prompt.txt"
+    },
+    {
+      "metadata": "/1/metadata.json",
+      "transcript": "/1/full.jsonl",
+      "compact_transcript": "/1/transcript.jsonl",
+      "content_hash": "/1/content_hash.txt",
+      "prompt": "/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 401482,
+    "input_tokens": 558224,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 7186048,
-    "output_tokens": 34285,
-    "api_call_count": 66
+    "cache_read_tokens": 15186560,
+    "output_tokens": 61554,
+    "api_call_count": 141
   },
   "redaction": {
-    "replacements": 5228,
+    "replacements": 5238,
     "layers": {
       "betterleaks": 114,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 5443,
+      "entropy": 5453,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
