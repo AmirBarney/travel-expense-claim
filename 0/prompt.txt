@@ -1,0 +1,75 @@
+Did we do all of this? "1. Strengthen artifact reconciliation
+The artifact score was 11/14. Improve the final report so it explicitly reconciles:
+
+- Allowed, paid, refunded, and outstanding totals.
+- Accepted versus settled requests.
+- Rejected, held, and closed claim counts.
+- Cancellation processes with and without claims.
+- Queue updates from every batch, not only the final queue state.
+- Exact source IDs for every reported amount.
+Avoid presenting a negative “outstanding” total without labeling it clearly as an overpayment balance.
+
+1. Make the four required design decisions visible
+The challenge specifically evaluates:
+
+- Incomplete claims versus independent work.
+- Revalidation after material corrections.
+- Financial completion and delivery scope.
+- Repair queue organization and partial responses.
+These should appear clearly in the coding-session conversation and final handoff, tied to actual subjects and run IDs such as `C09`, `C19`, `TC121`, and `2026-12-04T000000Z`.
+
+1. Improve remaining workflow gaps
+The next implementation pass should explicitly add:
+
+- Material-correction dependency invalidation and reapproval.
+- Budget ledger calculation using allocation, settled expenditure, and commitments.
+- Stale and wrong-subject decision records retained as visible rejected inputs.
+- Explicit Finance request transitions for failed, retry-authorized, accepted, dispatched, cancelled, refunded, and resolved states.
+- Stronger permit approval timing checks before the first commitment.
+
+1. Use a fresh native capture for the assessed run
+The final assessed run was an offline replay. That is valid for deterministic testing, but a higher-scoring run should also show:
+
+- Fresh reads of all five native sources.
+- Browser/export handling for Google Drive and Sheets.
+- Complete retained source bytes.
+- Explicit unavailable/partial-source records where native export is impossible.
+The code is now reasonably strong; the immediate score limiter is that the evaluator could not observe the work being performed. Since the challenge shows “Attempt 2 of 2,” ask the facilitator whether an evidence correction or reopened submission is possible before making another code-only revision."
+
+@/Users/mir/travel-expense-claim/REQUIREMENTS.MD
+
+---
+
+Lets start implementing that now.
+
+@/Users/mir/travel-expense-claim/REQUIREMENTS.MD
+
+---
+
+Before we move past do you think there's any more information we should extract from the client in an interview?
+
+@/Users/mir/travel-expense-claim/REQUIREMENTS.MD
+
+---
+
+New interview has been uploaded.
+
+@/Users/mir/travel-expense-claim/REQUIREMENTS.MD
+
+---
+
+Lets proceed with the adjustments, afterwards check to make sure everything is working
+
+@/Users/mir/travel-expense-claim/REQUIREMENTS.MD
+
+---
+
+push commits
+
+@/Users/mir/travel-expense-claim/REQUIREMENTS.MD
+
+---
+
+push all 
+
+@/Users/mir/travel-expense-claim/REQUIREMENTS.MD

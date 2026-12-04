@@ -1,0 +1,81 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8ZB0ZGXQ5B1MC5DA128TXFT",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "artifacts/runs/2026-12-04T004500Z/batches/batch-1.json",
+    "artifacts/runs/2026-12-04T004500Z/batches/batch-2.json",
+    "artifacts/runs/2026-12-04T004500Z/batches/batch-3.json",
+    "artifacts/runs/2026-12-04T004500Z/batches/batch-4.json",
+    "artifacts/runs/2026-12-04T004500Z/claims.csv",
+    "artifacts/runs/2026-12-04T004500Z/repair_queue.json",
+    "artifacts/runs/2026-12-04T004500Z/report.md",
+    "artifacts/runs/2026-12-04T004500Z/retained/extracted.json",
+    "artifacts/runs/2026-12-04T004500Z/retained/initial.pdf",
+    "artifacts/runs/2026-12-04T004500Z/retained/policy.html",
+    "artifacts/runs/2026-12-04T004500Z/retained/receipts.pdf",
+    "artifacts/runs/2026-12-04T004500Z/retained/registers.xlsx",
+    "artifacts/runs/2026-12-04T004500Z/retained/updates.pdf",
+    "artifacts/runs/2026-12-04T004500Z/sources.json",
+    "artifacts/runs/2026-12-04T004600Z/batches/batch-1.json",
+    "artifacts/runs/2026-12-04T004600Z/batches/batch-2.json",
+    "artifacts/runs/2026-12-04T004600Z/batches/batch-3.json",
+    "artifacts/runs/2026-12-04T004600Z/batches/batch-4.json",
+    "artifacts/runs/2026-12-04T004600Z/claims.csv",
+    "artifacts/runs/2026-12-04T004600Z/repair_queue.json",
+    "artifacts/runs/2026-12-04T004600Z/report.md",
+    "artifacts/runs/2026-12-04T004600Z/retained/extracted.json",
+    "artifacts/runs/2026-12-04T004600Z/retained/initial.pdf",
+    "artifacts/runs/2026-12-04T004600Z/retained/policy.html",
+    "artifacts/runs/2026-12-04T004600Z/retained/receipts.pdf",
+    "artifacts/runs/2026-12-04T004600Z/retained/registers.xlsx",
+    "artifacts/runs/2026-12-04T004600Z/retained/updates.pdf",
+    "artifacts/runs/2026-12-04T004600Z/sources.json",
+    "artifacts/runs/2026-12-04T011500Z/batches/batch-1.json",
+    "artifacts/runs/2026-12-04T011500Z/batches/batch-2.json",
+    "artifacts/runs/2026-12-04T011500Z/batches/batch-3.json",
+    "artifacts/runs/2026-12-04T011500Z/batches/batch-4.json",
+    "artifacts/runs/2026-12-04T011500Z/claims.csv",
+    "artifacts/runs/2026-12-04T011500Z/repair_queue.json",
+    "artifacts/runs/2026-12-04T011500Z/report.md",
+    "artifacts/runs/2026-12-04T011500Z/retained/extracted.json",
+    "artifacts/runs/2026-12-04T011500Z/retained/initial.pdf",
+    "artifacts/runs/2026-12-04T011500Z/retained/policy.html",
+    "artifacts/runs/2026-12-04T011500Z/retained/receipts.pdf",
+    "artifacts/runs/2026-12-04T011500Z/retained/registers.xlsx",
+    "artifacts/runs/2026-12-04T011500Z/retained/updates.pdf",
+    "artifacts/runs/2026-12-04T011500Z/sources.json"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 9491,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 839680,
+    "output_tokens": 1155,
+    "api_call_count": 5
+  },
+  "redaction": {
+    "replacements": 5228,
+    "layers": {
+      "betterleaks": 114,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 5443,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
