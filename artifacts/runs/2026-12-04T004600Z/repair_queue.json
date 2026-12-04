@@ -1,0 +1,1826 @@
+{
+  "items": [
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C09-1-claim-administration-1 is a stale or wrong-subject input (subject C09, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C09-1-claim-administration-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C09",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C09-1-claim-administration-1 is a stale or wrong-subject input (subject C09, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C09-1-claim-administration-1 is a stale or wrong-subject input (subject C09, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C09-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C09, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C09-1-claim-budget_owner-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C09",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C09-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C09, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C09-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C09, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C18-1-claim-administration-1 is a stale or wrong-subject input (subject C18, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C18-1-claim-administration-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C18",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C18-1-claim-administration-1 is a stale or wrong-subject input (subject C18, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C18-1-claim-administration-1 is a stale or wrong-subject input (subject C18, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C18-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C18, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C18-1-claim-budget_owner-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C18",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C18-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C18, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C18-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C18, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C18-1-claim-supervisor-1 is a stale or wrong-subject input (subject C18, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C18-1-claim-supervisor-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C18",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C18-1-claim-supervisor-1 is a stale or wrong-subject input (subject C18, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C18-1-claim-supervisor-1 is a stale or wrong-subject input (subject C18, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C19-1-claim-administration-1 is a stale or wrong-subject input (subject C19, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C19-1-claim-administration-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C19",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C19-1-claim-administration-1 is a stale or wrong-subject input (subject C19, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C19-1-claim-administration-1 is a stale or wrong-subject input (subject C19, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C19-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C19, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C19-1-claim-budget_owner-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C19",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C19-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C19, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C19-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C19, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C19-1-claim-supervisor-1 is a stale or wrong-subject input (subject C19, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C19-1-claim-supervisor-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C19",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C19-1-claim-supervisor-1 is a stale or wrong-subject input (subject C19, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C19-1-claim-supervisor-1 is a stale or wrong-subject input (subject C19, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C19-2-claim-administration-3 is a stale or wrong-subject input (subject C19, revision 2)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C19-2-claim-administration-3",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C19",
+      "subject_revision": 2,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C19-2-claim-administration-3 is a stale or wrong-subject input (subject C19, revision 2)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C19-2-claim-budget_owner-3 is a stale or wrong-subject input (subject C19, revision 2)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C19-2-claim-budget_owner-3",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C19",
+      "subject_revision": 2,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C19-2-claim-budget_owner-3 is a stale or wrong-subject input (subject C19, revision 2)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C19-2-claim-supervisor-3 is a stale or wrong-subject input (subject C19, revision 2)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C19-2-claim-supervisor-3",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C19",
+      "subject_revision": 2,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C19-2-claim-supervisor-3 is a stale or wrong-subject input (subject C19, revision 2)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C121-1-claim-administration-1 is a stale or wrong-subject input (subject C121, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C121-1-claim-administration-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C121",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C121-1-claim-administration-1 is a stale or wrong-subject input (subject C121, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C121-1-claim-administration-1 is a stale or wrong-subject input (subject C121, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C121-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C121, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C121-1-claim-budget_owner-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C121",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C121-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C121, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C121-1-claim-budget_owner-1 is a stale or wrong-subject input (subject C121, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Decision D-C121-1-claim-supervisor-1 is a stale or wrong-subject input (subject C121, revision 1)",
+      "next_action": "Retain as rejected input and obtain a decision for the current subject revision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-decision-D-C121-1-claim-supervisor-1",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C121",
+      "subject_revision": 1,
+      "subject_type": "decision",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "Decision D-C121-1-claim-supervisor-1 is a stale or wrong-subject input (subject C121, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Decision D-C121-1-claim-supervisor-1 is a stale or wrong-subject input (subject C121, revision 1)",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C01",
+      "missing_fact": "Admitted Finance payment exceeds the current authorized obligation",
+      "next_action": "Reconcile the overpayment or linked refund before closure",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C01-overpayment",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C01",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-4",
+          "reason": "Admitted Finance payment exceeds the current authorized obligation",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C02",
+      "missing_fact": "missing approval roles: director",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C02-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C02",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "missing_fact": "Receipt or merchant payment evidence is missing",
+      "next_action": "Supply matching receipt and settled merchant payment evidence",
+      "owner": "claim administrator",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C08-evidence",
+      "source_ids": [
+        "SRC-initial_claims",
+        "SRC-receipts",
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C08",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "missing_fact": "Awaiting complete evidence and authorized review decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C08-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C08",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C10",
+      "missing_fact": "Permit P10 approval is not recorded by first commitment 2026-09-01",
+      "next_action": "Obtain a permit approval recorded before the first commitment",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C10-permit-timing",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C10",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Permit P10 approval is not recorded by first commitment 2026-09-01",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Permit P10 approval is not recorded by first commitment 2026-09-01",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Permit P10 approval is not recorded by first commitment 2026-09-01",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Permit P10 approval is not recorded by first commitment 2026-09-01",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C10",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C10-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C10",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C112",
+      "missing_fact": "Claim was submitted after the filing deadline 2026-09-01",
+      "next_action": "Obtain a recorded late-filing exception or correct the submission record",
+      "owner": "claim administrator",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C112-deadline",
+      "source_ids": [
+        "SRC-initial_claims",
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C112",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Claim was submitted after the filing deadline 2026-09-01",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Claim was submitted after the filing deadline 2026-09-01",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Claim was submitted after the filing deadline 2026-09-01",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Claim was submitted after the filing deadline 2026-09-01",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C112",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C112-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C112",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C113",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C113-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C113",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C114",
+      "missing_fact": "Receipt or merchant payment evidence is missing",
+      "next_action": "Supply matching receipt and settled merchant payment evidence",
+      "owner": "claim administrator",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-C114-evidence-COST-114-2",
+      "source_ids": [
+        "SRC-initial_claims",
+        "SRC-receipts",
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C114",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Receipt or merchant payment evidence is missing",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C114",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C114-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C114",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C116",
+      "missing_fact": "No applicable EUR conversion rate",
+      "next_action": "Supply Finance rate for the payment date and currency",
+      "owner": "Finance",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C116-fx-COST-116-2",
+      "source_ids": [
+        "SRC-initial_claims",
+        "SRC-receipts",
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C116",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C116",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C116-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C116",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C117",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C117-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C117",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C118",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C118-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C118",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C119",
+      "missing_fact": "missing approval roles: director",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C119-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C119",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: director",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C13",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C13-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C13",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C14",
+      "missing_fact": "D-C14-1-claim-budget_owner-1: human outcome is reject (Client work was cancelled.); missing approval roles: budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C14-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C14",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "D-C14-1-claim-budget_owner-1: human outcome is reject (Client work was cancelled.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "D-C14-1-claim-budget_owner-1: human outcome is reject (Client work was cancelled.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "D-C14-1-claim-budget_owner-1: human outcome is reject (Client work was cancelled.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "D-C14-1-claim-budget_owner-1: human outcome is reject (Client work was cancelled.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C18",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C18-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C18",
+      "subject_revision": 2,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C21",
+      "missing_fact": "D-C21-1-claim-budget_owner-1: human outcome is return (Budget owner requests a funding review before committing.); missing approval roles: budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C21-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C21",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "D-C21-1-claim-budget_owner-1: human outcome is return (Budget owner requests a funding review before committing.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "D-C21-1-claim-budget_owner-1: human outcome is return (Budget owner requests a funding review before committing.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "D-C21-1-claim-budget_owner-1: human outcome is return (Budget owner requests a funding review before committing.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "D-C21-1-claim-budget_owner-1: human outcome is return (Budget owner requests a funding review before committing.); missing approval roles: budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C22",
+      "missing_fact": "No applicable EUR conversion rate",
+      "next_action": "Supply Finance rate for the payment date and currency",
+      "owner": "Finance",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C22-fx",
+      "source_ids": [
+        "SRC-initial_claims",
+        "SRC-receipts",
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C22",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "No applicable EUR conversion rate",
+          "source_ids": [
+            "SRC-initial_claims",
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C22",
+      "missing_fact": "Awaiting complete evidence and authorized review decisions",
+      "next_action": "Obtain or correct the missing decision/evidence before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C22-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C22",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Awaiting complete evidence and authorized review decisions",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C23",
+      "missing_fact": "No cap supplied for BE/lodging",
+      "next_action": "Confirm the applicable cap or provide a policy decision",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C23-cap",
+      "source_ids": [
+        "SRC-receipts",
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C23",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "No cap supplied for BE/lodging",
+          "source_ids": [
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "No cap supplied for BE/lodging",
+          "source_ids": [
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "No cap supplied for BE/lodging",
+          "source_ids": [
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "No cap supplied for BE/lodging",
+          "source_ids": [
+            "SRC-receipts",
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C23",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C23-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C23",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C25",
+      "missing_fact": "Permit P25 has no recorded approval before the first commitment",
+      "next_action": "Obtain a permit approval recorded before the first commitment",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C25-permit-timing",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C25",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Permit P25 has no recorded approval before the first commitment",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Permit P25 has no recorded approval before the first commitment",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Permit P25 has no recorded approval before the first commitment",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Permit P25 has no recorded approval before the first commitment",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C25",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C25-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C25",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C26",
+      "missing_fact": "missing approval roles: administration, budget_owner, supervisor",
+      "next_action": "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch",
+      "owner": "claim administrator",
+      "priority": "normal",
+      "queue_id": "Q-ISSUE-C26-review",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "C26",
+      "subject_revision": 1,
+      "subject_type": "claim",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "missing approval roles: administration, budget_owner, supervisor",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": null,
+      "missing_fact": "Confirmed cancellation affects a claim or request without a Finance disposition",
+      "next_action": "Confirm cancellation, refund, or other financial resolution for the linked obligation",
+      "owner": "Finance",
+      "priority": "urgent",
+      "queue_id": "Q-ISSUE-TC121-finance",
+      "source_ids": [
+        "SRC-registers"
+      ],
+      "status": "open",
+      "subject_id": "TC121",
+      "subject_revision": 1,
+      "subject_type": "cancellation",
+      "updates": [
+        {
+          "action": "opened",
+          "batch_id": "batch-1",
+          "reason": "Confirmed cancellation affects a claim or request without a Finance disposition",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-2",
+          "reason": "Confirmed cancellation affects a claim or request without a Finance disposition",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-3",
+          "reason": "Confirmed cancellation affects a claim or request without a Finance disposition",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        },
+        {
+          "action": "still-open",
+          "batch_id": "batch-4",
+          "reason": "Confirmed cancellation affects a claim or request without a Finance disposition",
+          "source_ids": [
+            "SRC-registers"
+          ]
+        }
+      ]
+    }
+  ],
+  "organization": "one item per subject/missing fact, grouped by claim owner",
+  "partial_response": "evidence updates the item but the claim stays held until all linked items close"
+}
