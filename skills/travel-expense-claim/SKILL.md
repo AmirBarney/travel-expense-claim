@@ -24,14 +24,18 @@ python skills/travel-expense-claim/claim_tool.py verify artifacts/runs/<run-id>
 
 - Bind every read source byte to `sources.json` with URL, locator, observed time, version, SHA-256 and retained relative path.
 - Keep each arrival batch as a complete snapshot; later corrections do not rewrite earlier snapshots.
+- Parse and evaluate every expense line in a claim revision independently; aggregate only after line evidence, caps, FX, exclusions and exceptions have been resolved.
 - Treat employee, trip, permit, approval, exception, cancellation confirmation and Finance outcome as human-owned facts. Only supplied decision and Finance batches may change state.
 - Convert money to integer EUR cents with Decimal half-up rounding. Preserve unknown amounts as null; never use zero for an unknown amount.
 - Keep Finance activity IDs in `admitted_event_ids`; keep cancellation activity IDs only inside cancellation records.
 - Create one repair item per subject and missing fact. A partial evidence response updates that item, but the claim remains held until every linked item is closed.
 - Reconcile settled transfers minus linked confirmed refunds. An accepted or dispatched request is not a payment. Corrections after dispatch require Finance disposition before closure.
+- Match Finance reconciliation to both the claim obligation and its registered payee; a mismatched payee remains an owned Finance issue and is not counted as paid.
 - Apply the supplied calendar-month filing deadline, destination/category caps and Finance FX rates; preserve a recorded exception rather than silently widening a cap or deadline.
 - Validate each decision against the People authority register, support combined role decisions, distinguish approve/return/reject, and require director approval only when the current obligation is strictly above EUR 1,000.
 - Reconcile accepted, failed, retry-authorized, cancellation-requested, cancelled, refund and resolution Finance events without treating failed or accepted activity as settled. A confirmed cancellation with no claim remains no-financial-effect; a claim-affecting cancellation needs matching Finance disposition.
+- Calculate available budget as allocation minus net settled expenditure minus remaining commitments; commitments already include their settled portion. Match Finance events by case-sensitive request/claim/payee identifiers, exact EUR currency and integer-cent amounts with no tolerance.
+- Treat duplicate obligations as held when employee, trip, cost, currency and gross amount repeat across submissions. Material corrections invalidate dependent reviews; reductions to settled costs require a linked Finance refund or adjustment and reapproval by every affected authority. Recorded exceptions require a scoped Finance resolution for the claim and cost version.
 
 ## Outputs and handoff
 

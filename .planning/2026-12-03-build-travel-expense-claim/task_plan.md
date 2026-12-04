@@ -4,10 +4,10 @@
 Implement a reusable, source-bound travel reimbursement Agent Skill with sealed batch snapshots, repair queue, reports, replay, and verification for Alderbridge Consulting.
 
 ## Next Step
-No further build step; latest replay and verification checks are complete.
+Review the final diff and decide whether to commit/push the interview-backed adjustment pass.
 
 ## Current Phase
-Phase 5
+Phase 6
 
 ## Phases
 
@@ -41,6 +41,31 @@ Phase 5
 - [x] Deliver to user
 - **Status:** complete
 
+### Phase 6: Score Improvement — Multi-line Claims
+- [x] Parse every expense line in each claim revision
+- [x] Evaluate and aggregate each line independently, preserving line findings
+- [x] Reconcile Finance activity against the aggregated obligation and payee
+- [x] Add regression coverage for multi-line claims and replay/verification
+- **Status:** complete
+
+### Phase 7: Score Improvement — Reconciliation and Evidence
+- [x] Expand report to reconcile allowed, settled, refunded, net paid, outstanding/overpayment, claim/request statuses, cancellation scope, and exact source IDs
+- [x] Preserve queue observations for every batch and expose the four required design decisions in the handoff
+- [x] Load the Budget ledger and calculate allocation, commitments, settled, refunded, and available balances
+- [x] Retain stale/wrong-subject decisions as visible rejected inputs and enforce permit approval timing
+- [x] Record Finance lifecycle statuses without treating accepted/failed/retry-authorized as payment
+- [x] Add Drive/Sheets export candidates to native capture while retaining explicit unavailable records on incompatibility
+- [x] Run focused tests, schema verification, and a fresh offline replay
+- **Status:** complete
+
+### Phase 8: Score Improvement — Interview Adjustments
+- [x] Correct budget availability to avoid double-counting settled commitments
+- [x] Enforce exact Finance request/currency/obligation linkage and preserve closed request statuses
+- [x] Detect duplicate obligations using the client-confirmed identity fields
+- [x] Require explicit Finance resolution for recorded exceptions and strict permit timing
+- [x] Add focused regression tests and verify a fresh sealed replay
+- **Status:** complete
+
 ## Decisions Made
 | Decision | Rationale |
 |----------|-----------|
@@ -50,8 +75,15 @@ Phase 5
 | Use source-cache only for the deterministic primary replay and label it offline | Direct URL reads returned HTML wrappers for four non-Notion locations; the earlier retained PDF/XLSX bytes are the only complete usable inputs and are explicitly labelled offline. |
 | Never retain an incompatible Google viewer response | A fresh capture returned HTML wrappers containing embedded `AIza…` strings; the capture path now deletes those bytes, records the source as unavailable, and retains only the attempted URL/error. |
 | Hold overpayments and cancellation-affected obligations | A negative current balance or confirmed cancellation with linked claim/request needs Finance resolution; it cannot be called complete from a status label alone. |
+| Evaluate each expense line independently, then aggregate claim state | The retained claim source includes multi-line claims; first-line-only parsing loses supported costs and makes claim totals/reconciliation incorrect. |
+| Keep report aggregates source-explicit | Amounts are separated by claim/receipt sources versus Finance settled/refund activity, with the source IDs named beside each total. |
+| Treat stale decisions as rejected inputs | Ignoring them hides a material correction dependency; the queue now retains their subject and revision for repair. |
+| Use the client-confirmed budget formula | The new interview states commitments already include settled portions; remaining commitments are commitments less net settled expenditure. |
+| Preserve request lifecycle rows after claim closure | Reconciliation must show accepted versus settled requests, so requests are retained even when the claim status becomes closed-reimbursed. |
 
 ## Errors Encountered
 | Error | Resolution |
 | Replay comparison initially differed | Compared an older pre-fix sealed run with the current run; reran current code and confirmed all four normalized batches match. |
+| Existing parser only retained the first expense line | Reworking claim parsing and snapshot construction around line-level records; verification will include the supplied multi-line claims. |
+| Skill quick validator lacks PyYAML | Invoking it through the configured environment fails with `ModuleNotFoundError: yaml`; pytest, compilation, diff checks, and full sealed replay verification pass. |
 |-------|------------|

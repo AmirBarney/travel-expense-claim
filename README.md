@@ -41,7 +41,7 @@ For a deterministic replay of previously retained bytes:
 
 The processor emits four sealed snapshots, one per consumed arrival batch, plus `sources.json`, `claims.csv`, `repair_queue.json`, and `report.md`. It refuses to overwrite an existing run.
 
-Processing applies the source-derived controls: calendar-month filing deadlines, NL lodging/meals caps by documented units, exact Finance FX conversion, registered reviewer authority and outcome handling, international permit presence, and Finance lifecycle/refund/cancellation reconciliation. A rejected or returned human decision remains non-ready even when evidence is complete.
+Processing applies the source-derived controls: every expense line is evaluated before claim totals are aggregated; calendar-month filing deadlines, NL lodging/meals caps by documented units, exact Finance FX conversion, registered reviewer authority and outcome handling, international permit presence, payee-matched Finance lifecycle/refund/cancellation reconciliation, and correction handling. A rejected or returned human decision remains non-ready even when evidence is complete.
 
 ## Verification and handoff
 

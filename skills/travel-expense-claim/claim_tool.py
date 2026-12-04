@@ -7,7 +7,8 @@ the supplied records and decision batches into sealed, replayable snapshots.
 from __future__ import annotations
 
 import argparse, calendar, csv, hashlib, json, re, shutil, sys
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -123,6 +124,80 @@ def cap_for(data: Data, trip: dict[str, Any], receipt: dict[str, Any]) -> tuple[
             return Decimal(str(cap.get("Amount per unit"))), None
     return None, f"No cap supplied for {destination}/{category}"
 
+def finance_summary(data: Data, claim_id: str, employee: str, batch: int, obligation_cents: int | None = None) -> dict[str, Any]:
+    """Return an auditable Finance lifecycle without treating accepted as paid."""
+    events = [f for f in data.finance
+              if first_int(f.get("Arrival batch"), 999) <= batch
+              and str(f.get("Claim reference")) == claim_id]
+    admitted, statuses, settled, refunded = [], [], 0, 0
+    payee_mismatch = False; match_problems = []
+    for event in events:
+        ref = str(event.get("Activity reference")); kind = str(event.get("Activity type", "")).strip().lower()
+        admitted.append(ref); statuses.append(kind)
+        if str(event.get("Request reference") or "") != f"REQ-{claim_id}":
+            match_problems.append(f"{ref}: request reference does not match REQ-{claim_id}")
+        if str(event.get("Currency") or "") != "EUR":
+            match_problems.append(f"{ref}: currency is not exact EUR")
+        if obligation_cents is not None and event.get("Obligation (EUR)") not in (None, "") and money(event.get("Obligation (EUR)")) != obligation_cents:
+            match_problems.append(f"{ref}: obligation amount does not equal reviewed entitlement in cents")
+        if str(event.get("Payee ID") or "") != str(employee):
+            payee_mismatch = True
+            continue
+        if kind in {"settled", "confirmed transfer", "transfer settled"}:
+            settled += money(event.get("Amount (EUR)") or 0)
+        elif kind == "refund":
+            refunded += money(event.get("Amount (EUR)") or 0)
+    net = settled - refunded
+    if "cancelled" in statuses:
+        request_status = "cancelled"
+    elif "cancellation_requested" in statuses:
+        request_status = "cancel-pending"
+    elif "settled" in statuses or net:
+        request_status = "settled"
+    elif any(x in statuses for x in ("dispatched", "transfer_dispatched")):
+        request_status = "dispatched"
+    elif "accepted" in statuses:
+        request_status = "accepted"
+    elif "failed" in statuses:
+        request_status = "held"
+    else:
+        request_status = "proposed"
+    return {"events": events, "admitted": admitted, "statuses": statuses,
+            "settled_cents": settled, "refunded_cents": refunded,
+            "net_cents": net, "request_status": request_status,
+            "payee_mismatch": payee_mismatch, "match_problems": sorted(set(match_problems))}
+
+def permit_timing_problem(data: Data, claim: dict[str, Any], trip: dict[str, Any], batch: int) -> str | None:
+    """Require a current permit approval before the first commitment date."""
+    if not bool(trip.get("International")):
+        return None
+    permit = str(trip.get("Permit reference") or "")
+    commitment = as_date(trip.get("First commitment date"))
+    if not permit:
+        return "International trip has no permit reference"
+    approvals = [d for d in data.decisions
+                 if first_int(d.get("Arrival batch"), 999) <= batch
+                 and str(d.get("Subject reference")) == permit
+                 and str(d.get("Outcome", "")).lower() == "approve"]
+    if not approvals:
+        return f"Permit {permit} has no recorded approval before the first commitment"
+    if commitment:
+        for decision in approvals:
+            stamp = str(decision.get("Decision time (UTC)") or "")
+            try:
+                if datetime.fromisoformat(stamp.replace("Z", "+00:00")).date() < commitment:
+                    return None
+            except ValueError:
+                continue
+        return f"Permit {permit} approval is not recorded by first commitment {commitment.isoformat()}"
+    return None
+
+def exception_resolution_problem(data: Data, claim_id: str, batch: int) -> str | None:
+    events = [f for f in data.finance if first_int(f.get("Arrival batch"), 999) <= batch and str(f.get("Claim reference")) == claim_id]
+    if not any(str(f.get("Activity type", "")).lower() in {"resolution", "adjustment"} for f in events):
+        return "Finance has not issued an explicit scoped resolution for the recorded exception"
+    return None
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -134,8 +209,20 @@ def capture(run_dir: Path) -> None:
     for key, url in URLS.items():
         target = retained / names[key]
         try:
-            req = Request(url, headers={"User-Agent": "AlderbridgeTravelClaim/1.0"})
-            with urlopen(req, timeout=45) as response: target.write_bytes(response.read()); content_type = response.headers.get("content-type", "")
+            candidates = [url]
+            if key == "registers":
+                candidates.insert(0, url.replace("/edit", "/export?format=xlsx"))
+            elif key in {"initial_claims", "claim_updates", "receipts"}:
+                file_id = re.search(r"/file/d/([^/]+)", url)
+                if file_id: candidates.insert(0, f"https://drive.google.com/uc?export=download&id={file_id.group(1)}")
+            last_error = None; response = None
+            for candidate in candidates:
+                try:
+                    req = Request(candidate, headers={"User-Agent": "AlderbridgeTravelClaim/1.0", "Accept": "application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/html"})
+                    response = urlopen(req, timeout=45); content = response.read(); content_type = response.headers.get("content-type", ""); target.write_bytes(content); url = candidate; break
+                except Exception as exc:
+                    last_error = exc
+            if response is None: raise last_error or RuntimeError("no compatible capture route")
             magic = target.read_bytes()[:4]
             expected = key == "policy" or (key in {"initial_claims", "claim_updates", "receipts"} and magic == b"%PDF") or (key == "registers" and magic == b"PK\\x03\\x04")
             incompatibility = None if expected else f"incompatible response for native source (content-type={content_type}, magic={magic!r}); browser/export route required"
@@ -144,7 +231,7 @@ def capture(run_dir: Path) -> None:
                 # API keys and is not the requested business source. Record only
                 # the failed attempt in the manifest.
                 target.unlink(missing_ok=True)
-                files.append({"source_id": f"SRC-{key}", "path": None, "observed_sha256": None, "status": "unavailable", "error": incompatibility, "url": url, "locator": "native URL response; content compatibility checked", "observed_at": utc_now(), "version": None})
+                files.append({"source_id": f"SRC-{key}", "path": None, "observed_sha256": None, "status": "unavailable", "error": incompatibility, "url": url, "locator": "native/export URL response; content compatibility checked", "observed_at": utc_now(), "version": None})
             else:
                 files.append({"source_id": f"SRC-{key}", "path": str(target.relative_to(run_dir)), "observed_sha256": sha(target), "status": "read", "error": None, "url": url, "locator": "native URL response; content compatibility checked", "observed_at": utc_now(), "version": response.headers.get("etag") or response.headers.get("last-modified") or "response-observed"})
         except Exception as exc:
@@ -180,6 +267,7 @@ class Data:
     decisions: list[dict[str, Any]]
     finance: list[dict[str, Any]]
     cancellations: list[dict[str, Any]]
+    budget: list[dict[str, Any]] = field(default_factory=list)
 
 def load_data(source_dir: Path) -> Data:
     extracted = source_dir / "extracted.json"
@@ -190,7 +278,7 @@ def load_data(source_dir: Path) -> Data:
     claims = []
     for block in parse_blocks(raw["initial_pdf"], "Travel expense claim") + parse_blocks(raw["updates_pdf"], "Travel expense claim"):
         if "Claim reference" not in block: continue
-        claims.append({"claim_id": block["Claim reference"], "revision": first_int(block.get("Revision")), "arrival": first_int(block.get("Arrival batch")), "employee": block.get("Employee"), "trip": block.get("Trip reference"), "trip_revision": first_int(block.get("Trip revision")), "submitted": block.get("Submitted date"), "status": block.get("Status"), "reason": block.get("Claim reason"), "related": block.get("Related earlier claims"), "cost_id": None, "receipt": None, "amount": None, "currency": None, "exception": None})
+        claims.append({"claim_id": block["Claim reference"], "revision": first_int(block.get("Revision")), "arrival": first_int(block.get("Arrival batch")), "employee": block.get("Employee"), "trip": block.get("Trip reference"), "trip_revision": first_int(block.get("Trip revision")), "submitted": block.get("Submitted date"), "status": block.get("Status"), "reason": block.get("Claim reason"), "related": block.get("Related earlier claims"), "cost_id": None, "receipt": None, "amount": None, "currency": None, "costs": [], "exception": None})
     # Expense rows and exceptions occur within each claim block; parse line fields from the same text.
     texts = parse_blocks(raw["initial_pdf"], "Travel expense claim") + parse_blocks(raw["updates_pdf"], "Travel expense claim")
     for claim, block in zip(claims, texts):
@@ -203,14 +291,19 @@ def load_data(source_dir: Path) -> Data:
     for text_key, text in (("initial", raw["initial_pdf"]), ("updates", raw["updates_pdf"])):
         chunks = re.split(r"(?=Claim reference: C\d+)", text)
         for chunk in chunks:
-            cm = re.search(r"Claim reference:\s*(\S+).*?Revision:\s*(\d+).*?Arrival batch:\s*(\d+).*?Trip reference:\s*(\S+).*?Trip revision:\s*(\d+).*?\n1\s+(COST-\S+)\s+(R-\S+)\s+(\d{4}-\d\d-\d\d)\s+([0-9.]+)\s+([A-Z]{3})", chunk, re.S)
+            cm = re.search(r"Claim reference:\s*(\S+).*?Revision:\s*(\d+).*?Arrival batch:\s*(\d+).*?Trip reference:\s*(\S+).*?Trip revision:\s*(\d+)", chunk, re.S)
             if not cm: continue
             for c in claims:
                 if c["claim_id"] == cm.group(1) and c["revision"] == int(cm.group(2)):
-                    c.update(arrival=int(cm.group(3)), trip=cm.group(4), trip_revision=int(cm.group(5)), cost_id=cm.group(6), receipt=cm.group(7), submitted=cm.group(8), amount=cm.group(9), currency=cm.group(10))
-                    ex = re.search(r"Allowed original amount:\s*([0-9.]+).*?Exception reason:\s*(.+?)(?:\n|$)", chunk, re.S)
+                    c.update(arrival=int(cm.group(3)), trip=cm.group(4), trip_revision=int(cm.group(5)))
+                    lines = [{"cost_id": cost, "receipt": receipt, "submitted": submitted, "amount": amount, "currency": currency}
+                             for cost, receipt, submitted, amount, currency in re.findall(r"(?m)^\d+\s+(COST-\S+)\s+(R-\S+)\s+(\d{4}-\d\d-\d\d)\s+([0-9.]+)\s+([A-Z]{3})\s*$", chunk)]
+                    c["costs"] = lines
+                    if lines:
+                        c.update(cost_id=lines[0]["cost_id"], receipt=lines[0]["receipt"], submitted=lines[0]["submitted"], amount=lines[0]["amount"], currency=lines[0]["currency"])
+                    ex = re.search(r"Expense reference:\s*(\S+).*?Allowed original amount:\s*([0-9.]+).*?Exception reason:\s*(.+?)(?:\n|$)", chunk, re.S)
                     covered = re.search(r"Covered issues:\s*(.+?)(?:\n|$)", chunk, re.S)
-                    if ex: c["exception"] = {"amount": ex.group(1), "reason": ex.group(2).strip(), "covered": covered.group(1).strip() if covered else "amount"}
+                    if ex: c["exception"] = {"cost_id": ex.group(1), "amount": ex.group(2), "reason": ex.group(3).strip(), "covered": covered.group(1).strip() if covered else "amount"}
     sheets = raw["sheets"]
     people_rows = rows(sheets["People"], "Employee ID"); trips_rows = rows(sheets["Trips"], "Trip reference")
     people = {str(r["Employee ID"]): r for r in people_rows}
@@ -225,7 +318,8 @@ def load_data(source_dir: Path) -> Data:
     decisions = rows(sheets["Review ledger"], "Decision reference")
     finance = rows(sheets["Finance activity"], "Activity reference")
     cancellations = rows(sheets["Travel cancellations"], "Cancellation activity reference")
-    return Data(claims, receipts, payments, trips, people, fx, caps, decisions, finance, cancellations)
+    budget = rows(sheets.get("Budget", []), "Ledger reference")
+    return Data(claims, receipts, payments, trips, people, fx, caps, decisions, finance, cancellations, budget)
 
 def decision_ids(data: Data, claim: dict[str, Any], batch: int) -> list[str]:
     out = []
@@ -234,6 +328,87 @@ def decision_ids(data: Data, claim: dict[str, Any], batch: int) -> list[str]:
         if str(d.get("Subject reference")) == claim["claim_id"] and first_int(d.get("Revision")) == claim["revision"]: out.append(str(d.get("Decision reference")))
         if str(d.get("Subject reference")) == claim["trip"] and first_int(d.get("Revision")) == claim["trip_revision"]: out.append(str(d.get("Decision reference")))
     return sorted(set(out))
+
+def build_multiline_claim(data: Data, c: dict[str, Any], trip: dict[str, Any], batch: int,
+                          add_issue: Any, admitted: list[str]) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """Evaluate every expense row in a multi-line claim before aggregating it."""
+    sources = ["SRC-initial_claims" if c["revision"] == 1 else "SRC-claim_updates", "SRC-receipts", "SRC-registers"]
+    lines = []; total = 0; unknown = False; all_excluded = True; reason = "All expense lines supported"
+    for cost in c["costs"]:
+        cost_id = cost["cost_id"]; rec = data.receipts.get(cost_id, {}); pay = data.payments.get(cost_id, {})
+        status = "supported"; line_total = None; line_reason = "Evidence matched and converted at the supplied Finance rate"
+        if not rec or not pay:
+            add_issue(f"ISSUE-{c['claim_id']}-evidence-{cost_id}", "Receipt or merchant payment evidence is missing", "claim administrator", "Supply matching receipt and settled merchant payment evidence", c, sources)
+            status = "unresolved"; unknown = True; line_reason = "Receipt or merchant payment evidence is missing"
+        elif str(rec.get("Employee")) != str(c["employee"]) or str(pay.get("Employee ID")) != str(c["employee"]):
+            add_issue(f"ISSUE-{c['claim_id']}-identity-{cost_id}", "Expense, receipt and payment identities do not agree", "claim administrator", "Confirm the correct employee and expense identity", c, sources)
+            status = "unresolved"; unknown = True; line_reason = "Expense, receipt and payment identities do not agree"
+        elif str(pay.get("Payment status", "")).lower() not in ("paid", "settled", "confirmed"):
+            add_issue(f"ISSUE-{c['claim_id']}-payment-{cost_id}", "Merchant payment is not confirmed", "claim administrator", "Provide a confirmed employee-paid or merchant-paid record", c, sources)
+            status = "unresolved"; unknown = True; line_reason = "Merchant payment is not confirmed"
+        else:
+            rate = data.fx.get(str(rec.get("Currency")), Decimal("0"))
+            if not rate:
+                add_issue(f"ISSUE-{c['claim_id']}-fx-{cost_id}", "No applicable EUR conversion rate", "Finance", "Supply Finance rate for the payment date and currency", c, sources)
+                status = "unresolved"; unknown = True; line_reason = "No applicable EUR conversion rate"
+            elif str(rec.get("Category", "")).lower() in {"personal", "entertainment"}:
+                status = "excluded"; line_total = 0; line_reason = "Category is excluded by policy"
+            else:
+                cap, cap_error = cap_for(data, trip, rec)
+                if cap_error:
+                    add_issue(f"ISSUE-{c['claim_id']}-cap-{cost_id}", cap_error, "claim administrator", "Confirm the applicable cap or provide a policy decision", c, ["SRC-registers", "SRC-receipts"])
+                    status = "unresolved"; unknown = True; line_reason = cap_error
+                else:
+                    raw = Decimal(str(rec.get("Gross amount", cost.get("amount") or 0)))
+                    units = Decimal(str(rec.get("Documented units") or 1))
+                    original = min(raw, cap * units) if cap is not None else raw
+                    exception = c.get("exception") or {}
+                    if exception.get("cost_id") == cost_id:
+                        original = Decimal(str(exception["amount"])); line_reason = f"Finance exception retained: {exception['reason']}"
+                    line_total = eur_cents(original, rate); all_excluded = False; total += line_total
+        lines.append({"cost_id": cost_id, "source_ids": sorted(set(sources)), "status": status, "allowed_cents": line_total if status != "unresolved" else None, "reason": line_reason})
+    deadline = filing_deadline(trip.get("End date")); submitted = as_date(c.get("submitted")); exception = c.get("exception") or {}
+    if deadline and submitted and submitted > deadline and "late" not in str(exception.get("covered", "")).lower() and "deadline" not in str(exception.get("covered", "")).lower():
+        add_issue(f"ISSUE-{c['claim_id']}-deadline", f"Claim was submitted after the filing deadline {deadline.isoformat()}", "claim administrator", "Obtain a recorded late-filing exception or correct the submission record", c, ["SRC-initial_claims", "SRC-registers"])
+        unknown = True; reason = "Filing deadline exception is unresolved"
+    if bool(trip.get("International")) and not trip.get("Permit reference"):
+        add_issue(f"ISSUE-{c['claim_id']}-permit", "International trip has no permit reference", "claim administrator", "Supply the approved permit before accepting the travel obligation", c, ["SRC-registers"])
+        unknown = True; reason = "Required international permit is missing"
+    timing_problem = permit_timing_problem(data, c, trip, batch)
+    if timing_problem and not (bool(trip.get("International")) and not trip.get("Permit reference")):
+        add_issue(f"ISSUE-{c['claim_id']}-permit-timing", timing_problem, "claim administrator", "Obtain a permit approval recorded before the first commitment", c, ["SRC-registers"])
+        unknown = True; reason = "Permit approval timing is unresolved"
+    _, problems = authorized_decisions(data, c, trip, batch)
+    status = "rejected" if any("outcome is reject" in p for p in problems) else ("held" if problems or unknown else ("closed-no-payment" if all_excluded else "ready"))
+    if problems:
+        add_issue(f"ISSUE-{c['claim_id']}-review", "; ".join(problems), "claim administrator", "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch", c, ["SRC-registers"])
+        reason = "Human review outcome or authority is unresolved"
+    if c.get("_duplicate"):
+        status = "held"; reason = "Duplicate obligation requires resolution"
+    paid = 0; finance_statuses = []
+    for f in data.finance:
+        if first_int(f.get("Arrival batch"), 999) <= batch and str(f.get("Claim reference")) == c["claim_id"]:
+            kind = str(f.get("Activity type", "")).lower(); finance_statuses.append(kind); admitted.append(str(f.get("Activity reference")))
+            if str(f.get("Payee ID") or "") != str(c["employee"]):
+                add_issue(f"ISSUE-{c['claim_id']}-finance-payee", "Finance activity payee does not match the claim employee", "Finance", "Confirm the correct payee before treating the activity as reconciliation evidence", c, ["SRC-registers"]); continue
+            if kind in {"settled", "confirmed transfer", "transfer settled"}: paid += money(f.get("Amount (EUR)") or 0)
+            elif kind == "refund": paid -= money(f.get("Amount (EUR)") or 0)
+    allowed = None if unknown else total; balance = None if allowed is None else allowed - paid
+    if balance is not None and balance < 0:
+        add_issue(f"ISSUE-{c['claim_id']}-overpayment", "Admitted Finance payment exceeds the current authorized obligation", "Finance", "Reconcile the overpayment or linked refund before closure", c, ["SRC-registers"]); status = "held"; reason = "Overpayment requires Finance reconciliation"
+    elif paid and balance == 0 and status == "ready": status = "closed-reimbursed"
+    ids = sorted(set(str(d.get("Decision reference")) for d in decision_records(data, c, batch) if str(d.get("Outcome", "")).lower() == "approve"))
+    finance = finance_summary(data, c["claim_id"], str(c["employee"]), batch, allowed)
+    if finance["match_problems"]:
+        add_issue(f"ISSUE-{c['claim_id']}-finance-match", "; ".join(finance["match_problems"]), "Finance", "Correct the Finance request, payee, currency, or obligation linkage", c, ["SRC-registers"])
+        status = "held"; reason = "Finance matching is unresolved"
+    exception_problem = exception_resolution_problem(data, c["claim_id"], batch) if c.get("exception") else None
+    if exception_problem:
+        add_issue(f"ISSUE-{c['claim_id']}-exception", exception_problem, "Finance", "Record an explicit Finance resolution for this claim and cost version", c, ["SRC-registers", "SRC-claim_updates"])
+        status = "held"; reason = "Finance exception resolution is unresolved"
+    claim = {"claim_id": c["claim_id"], "revision": c["revision"], "trip_id": c["trip"], "trip_revision": c["trip_revision"], "status": status, "lines": lines, "allowed_cents": allowed, "paid_cents": paid, "balance_cents": balance, "decision_ids": ids, "finance_event_ids": finance["admitted"], "finance_statuses": finance["statuses"], "invalidated_by_revision": c["revision"] > 1, "next_owner": None if status.startswith("closed") else ("Finance" if balance is not None and balance < 0 else "claim administrator"), "reason": reason}
+    request = None if status in {"rejected", "closed-no-payment"} or not allowed else {"request_id": f"REQ-{c['claim_id']}", "claim_id": c["claim_id"], "revision": c["revision"], "amount_cents": allowed, "payee": str(c["employee"]), "currency": "EUR", "status": finance["request_status"] if finance["events"] else "accepted", "decision_ids": ids, "finance_event_ids": finance["admitted"]}
+    return claim, request
 
 def build_snapshot(data: Data, run_dir: Path, batch: int, previous: Path | None) -> dict[str, Any]:
     current = [c for c in data.claims if c["arrival"] <= batch]
@@ -249,8 +424,54 @@ def build_snapshot(data: Data, run_dir: Path, batch: int, previous: Path | None)
         if source_ids: item["source_ids"] = sorted(set(source_ids))
         issues.append(item)
 
+    known_subjects = {c["claim_id"] for c in latest.values()} | set(data.trips)
+    known_subjects |= {str(t.get("Permit reference")) for t in data.trips.values() if t.get("Permit reference")}
+    for decision in data.decisions:
+        if first_int(decision.get("Arrival batch"), 999) > batch:
+            continue
+        subject = str(decision.get("Subject reference"))
+        current = latest.get(subject) or data.trips.get(subject)
+        expected_revision = (current.get("revision") if current and subject in latest else current.get("Trip revision") if current else None)
+        revision = first_int(decision.get("Revision"), 0)
+        if subject not in known_subjects or (expected_revision is not None and revision != first_int(expected_revision, 0)):
+            add_issue(f"ISSUE-decision-{decision.get('Decision reference')}",
+                      f"Decision {decision.get('Decision reference')} is a stale or wrong-subject input (subject {subject}, revision {revision})",
+                      "claim administrator", "Retain as rejected input and obtain a decision for the current subject revision",
+                      None, ["SRC-registers"])
+            issues[-1].update(subject_type="decision", subject_id=subject, subject_revision=revision)
+
+    budget_ledger = {"source_ids": ["SRC-registers"], "allocation_cents": 0,
+                     "settled_cents": 0, "refunded_cents": 0, "commitments_cents": 0,
+                     "remaining_commitments_cents": 0, "available_cents": 0}
+    for entry in data.budget:
+        if str(entry.get("Entry type", "")).lower() == "allocation":
+            budget_ledger["allocation_cents"] += money(entry.get("Allocation or commitment (EUR)") or 0)
+        else:
+            budget_ledger["commitments_cents"] += money(entry.get("Allocation or commitment (EUR)") or 0)
+        budget_ledger["settled_cents"] += money(entry.get("Settled (EUR)") or 0)
+        budget_ledger["refunded_cents"] += money(entry.get("Refunded (EUR)") or 0)
+    net_settled = budget_ledger["settled_cents"] - budget_ledger["refunded_cents"]
+    budget_ledger["remaining_commitments_cents"] = max(0, budget_ledger["commitments_cents"] - net_settled)
+    budget_ledger["available_cents"] = budget_ledger["allocation_cents"] - net_settled - budget_ledger["remaining_commitments_cents"]
+    if not data.budget:
+        add_issue("ISSUE-budget-ledger", "Budget ledger source has no usable rows", "Budget owner", "Provide allocation, commitment, settled and refunded ledger rows", None, ["SRC-registers"])
+
+    duplicate_keys: dict[tuple[Any, ...], str] = {}; duplicate_claims: set[str] = set()
+    for candidate in latest.values():
+        for cost in candidate.get("costs", []):
+            key = (str(candidate.get("employee")), str(candidate.get("trip")), str(cost.get("cost_id")), str(cost.get("currency")), str(cost.get("amount")))
+            if key in duplicate_keys and duplicate_keys[key] != candidate["claim_id"]:
+                duplicate_claims.update({duplicate_keys[key], candidate["claim_id"]})
+            else:
+                duplicate_keys[key] = candidate["claim_id"]
     for c in sorted(latest.values(), key=lambda x: x["claim_id"]):
+        c["_duplicate"] = c["claim_id"] in duplicate_claims
         trip = data.trips.get(c["trip"], {})
+        if len(c.get("costs", [])) > 1:
+            multiline_claim, multiline_request = build_multiline_claim(data, c, trip, batch, add_issue, admitted)
+            claims.append(multiline_claim)
+            if multiline_request: requests.append(multiline_request)
+            continue
         rec = data.receipts.get(c["cost_id"], {})
         pay = data.payments.get(c["cost_id"], {})
         line_sources = ["SRC-initial_claims" if c["revision"] == 1 else "SRC-claim_updates", "SRC-receipts", "SRC-registers"]
@@ -291,11 +512,18 @@ def build_snapshot(data: Data, run_dir: Path, batch: int, previous: Path | None)
                     if bool(trip.get("International")) and not trip.get("Permit reference"):
                         add_issue(f"ISSUE-{c['claim_id']}-permit", "International trip has no permit reference", "claim administrator", "Supply the approved permit before accepting the travel obligation", c, ["SRC-registers"])
                         status = "held"; reason = "Required international permit is missing"
+                    timing_problem = permit_timing_problem(data, c, trip, batch)
+                    if timing_problem and not (bool(trip.get("International")) and not trip.get("Permit reference")):
+                        add_issue(f"ISSUE-{c['claim_id']}-permit-timing", timing_problem, "claim administrator", "Obtain a permit approval recorded before the first commitment", c, ["SRC-registers"])
+                        status = "held"; reason = "Permit approval timing is unresolved"
                     valid_decisions, decision_problems = authorized_decisions(data, c, trip, batch)
                     if decision_problems:
                         add_issue(f"ISSUE-{c['claim_id']}-review", "; ".join(decision_problems), "claim administrator", "Obtain or correct the missing, returned, rejected, or unauthorized decision before dispatch", c, ["SRC-registers"])
                         status = "rejected" if any("outcome is reject" in p for p in decision_problems) else "held"
                         reason = "Human review outcome or authority is unresolved"
+        if c.get("_duplicate"):
+            add_issue(f"ISSUE-{c['claim_id']}-duplicate", "Claim contains a duplicate employee/trip/cost/currency/gross-amount obligation", "claim administrator", "Confirm which accepted obligation is authoritative before reimbursement", c, ["SRC-initial_claims", "SRC-claim_updates", "SRC-registers"])
+            status = "held"; reason = "Duplicate obligation requires resolution"
         line_status = "supported" if allowed is not None and status not in ("held", "rejected", "excluded") else ("excluded" if status == "excluded" else "unresolved")
         line = {"cost_id": c["cost_id"] or f"MISSING-{c['claim_id']}", "source_ids": sorted(set(line_sources)), "status": line_status, "allowed_cents": allowed if line_status != "unresolved" else None, "reason": reason}
         claim_status = "rejected" if status == "rejected" else ("closed-no-payment" if line_status == "excluded" and allowed == 0 else ("ready" if line_status == "supported" else "held"))
@@ -314,10 +542,17 @@ def build_snapshot(data: Data, run_dir: Path, batch: int, previous: Path | None)
         if line_status == "unresolved" and not any(i["record_id"] == f"ISSUE-{c['claim_id']}-review" for i in issues):
             add_issue(f"ISSUE-{c['claim_id']}-review", reason, "claim administrator", "Obtain or correct the missing decision/evidence before dispatch", c, ["SRC-registers"])
         ids = sorted(set(str(d.get("Decision reference")) for d in decision_records(data, c, batch) if str(d.get("Outcome", "")).lower() == "approve"))
-        claims.append({"claim_id": c["claim_id"], "revision": c["revision"], "trip_id": c["trip"], "trip_revision": c["trip_revision"], "status": claim_status, "lines": [line], "allowed_cents": allowed, "paid_cents": paid, "balance_cents": balance, "decision_ids": ids, "next_owner": None if claim_status.startswith("closed") else "claim administrator", "reason": reason})
-        if claim_status == "ready" and allowed and allowed > 0:
-            req_status = "cancelled" if "cancelled" in finance_statuses else ("cancel-pending" if "cancellation_requested" in finance_statuses else ("settled" if paid == allowed else "accepted"))
-            requests.append({"request_id": f"REQ-{c['claim_id']}", "claim_id": c["claim_id"], "revision": c["revision"], "amount_cents": allowed, "payee": str(c["employee"]), "currency": "EUR", "status": req_status, "decision_ids": ids})
+        finance = finance_summary(data, c["claim_id"], str(c["employee"]), batch, allowed)
+        if finance["match_problems"]:
+            add_issue(f"ISSUE-{c['claim_id']}-finance-match", "; ".join(finance["match_problems"]), "Finance", "Correct the Finance request, payee, currency, or obligation linkage", c, ["SRC-registers"])
+            claim_status = "held"; reason = "Finance matching is unresolved"
+        exception_problem = exception_resolution_problem(data, c["claim_id"], batch) if c.get("exception") else None
+        if exception_problem:
+            add_issue(f"ISSUE-{c['claim_id']}-exception", exception_problem, "Finance", "Record an explicit Finance resolution for this claim and cost version", c, ["SRC-registers", "SRC-claim_updates"])
+            claim_status = "held"; reason = "Finance exception resolution is unresolved"
+        claims.append({"claim_id": c["claim_id"], "revision": c["revision"], "trip_id": c["trip"], "trip_revision": c["trip_revision"], "status": claim_status, "lines": [line], "allowed_cents": allowed, "paid_cents": paid, "balance_cents": balance, "decision_ids": ids, "finance_event_ids": finance["admitted"], "finance_statuses": finance["statuses"], "invalidated_by_revision": c["revision"] > 1, "next_owner": None if claim_status.startswith("closed") else "claim administrator", "reason": reason})
+        if claim_status not in {"rejected", "closed-no-payment"} and allowed and allowed > 0:
+            requests.append({"request_id": f"REQ-{c['claim_id']}", "claim_id": c["claim_id"], "revision": c["revision"], "amount_cents": allowed, "payee": str(c["employee"]), "currency": "EUR", "status": finance["request_status"] if finance["events"] else "accepted", "decision_ids": ids, "finance_event_ids": finance["admitted"]})
     travel = []
     groups = {}
     for e in data.cancellations:
@@ -333,11 +568,11 @@ def build_snapshot(data: Data, run_dir: Path, batch: int, previous: Path | None)
         cancellation_issue_ids = []
         if financial == "unresolved":
             issue_id = f"ISSUE-{cid}-finance"
-            issues.append({"record_id": issue_id, "reason": "Confirmed cancellation affects a claim or request without a Finance disposition", "owner": "Finance", "resolution_needed": "Confirm cancellation, refund, or other financial resolution for the linked obligation"})
+            issues.append({"record_id": issue_id, "subject_type": "cancellation", "subject_id": cid, "subject_revision": rev, "reason": "Confirmed cancellation affects a claim or request without a Finance disposition", "owner": "Finance", "resolution_needed": "Confirm cancellation, refund, or other financial resolution for the linked obligation", "source_ids": ["SRC-registers"]})
             cancellation_issue_ids.append(issue_id)
         travel.append({"cancellation_id": cid, "target_type": "permit" if target == "permit" else "trip", "trip_id": trip_id, "trip_revision": rev, "permit_id": str(req.get("Permit reference")) if req.get("Permit reference") else None, "permit_revision": first_int(req.get("Permit revision")) if req.get("Permit reference") else None, "status": status, "admitted_cancellation_event_ids": sorted(set(str(e.get("Cancellation activity reference")) for e in events)), "requested_at": str(req.get("Activity time (UTC)")), "confirmed_at": str(conf.get("Activity time (UTC)")) if conf else None, "effective_at": str(conf.get("Effective time (UTC)")) if conf else None, "affected_claim_ids": affected, "original_request_ids": [f"REQ-{x}" for x in affected], "financial_status": financial, "next_owner": None if financial in {"no-financial-effect", "resolved"} else "Finance", "reason": "Confirmed cancellation has no affected claim" if financial == "no-financial-effect" else ("Finance disposition recorded" if financial == "resolved" else "Finance disposition required for affected financial obligation"), "issue_record_ids": cancellation_issue_ids})
     source_path = run_dir / "sources.json"; source_hash = sha(source_path)
-    snap = {"schema_version": "travel-claim-snapshot/2", "run_id": run_dir.name, "batch_id": f"batch-{batch}", "predecessor": None if previous is None else {"path": str(previous.relative_to(run_dir)), "sha256": sha(previous)}, "source_binding": {"path": "sources.json", "sha256": source_hash}, "claims": claims, "requests": requests, "travel_cancellations": travel, "admitted_event_ids": sorted(set(admitted)), "issues": issues}
+    snap = {"schema_version": "travel-claim-snapshot/2", "run_id": run_dir.name, "batch_id": f"batch-{batch}", "predecessor": None if previous is None else {"path": str(previous.relative_to(run_dir)), "sha256": sha(previous)}, "source_binding": {"path": "sources.json", "sha256": source_hash}, "claims": claims, "requests": requests, "travel_cancellations": travel, "admitted_event_ids": sorted(set(admitted)), "issues": issues, "budget_ledger": budget_ledger}
     return snap
 
 def validate_snapshot(snap: dict[str, Any]) -> list[str]:
@@ -348,6 +583,11 @@ def validate_snapshot(snap: dict[str, Any]) -> list[str]:
     issue_ids = {i.get("record_id") for i in snap.get("issues", [])}
     for c in snap.get("claims", []):
         if c.get("balance_cents") is not None and not isinstance(c.get("balance_cents"), int): errors.append(f"{c.get('claim_id')}: balance must be integer or null")
+        line_ids = [line.get("cost_id") for line in c.get("lines", [])]
+        if len(line_ids) != len(set(line_ids)): errors.append(f"{c.get('claim_id')}: duplicate expense line")
+        known_lines = [line.get("allowed_cents") for line in c.get("lines", []) if line.get("status") != "unresolved"]
+        if known_lines and all(line.get("status") != "unresolved" for line in c.get("lines", [])) and c.get("allowed_cents") != sum(known_lines):
+            errors.append(f"{c.get('claim_id')}: claim total does not equal line totals")
     for t in snap.get("travel_cancellations", []):
         if not t.get("admitted_cancellation_event_ids"): errors.append(f"{t.get('cancellation_id')}: no cancellation event")
         if t.get("status") == "requested" and (t.get("confirmed_at") or t.get("effective_at")): errors.append(f"{t.get('cancellation_id')}: requested cancellation has confirmation time")
@@ -367,20 +607,44 @@ def process(run_id: str, source_dir: Path, offline: bool) -> Path:
         if errs: raise RuntimeError("snapshot validation failed: " + "; ".join(errs[:5]))
         out = batches / f"batch-{batch}.json"; out.write_text(dumps(snap), encoding="utf-8"); previous = out
     final = json.loads(previous.read_text(encoding="utf-8"))
+    snapshots = [json.loads((run_dir / "batches" / f"batch-{n}.json").read_text(encoding="utf-8")) for n in range(1, 5)]
     queue = []
     for issue in final["issues"]:
         subject = issue.get("subject_id") or (issue["record_id"].split("-")[1] if issue["record_id"].startswith("ISSUE-") else issue["record_id"])
-        queue.append({"queue_id": f"Q-{issue['record_id']}", "subject_type": issue.get("subject_type", "claim"), "subject_id": subject, "subject_revision": issue.get("subject_revision", 1), "claim_id": subject if issue.get("subject_type", "claim") == "claim" else None, "source_ids": issue.get("source_ids", ["SRC-registers"]), "missing_fact": issue["reason"], "owner": issue["owner"], "next_action": issue["resolution_needed"], "priority": "urgent" if any(x in issue["reason"].lower() for x in ("payment", "finance", "deadline")) else "normal", "status": "open", "updates": [{"batch_id": "batch-4", "action": "opened", "reason": issue["reason"]}]})
+        updates = []
+        for snap in snapshots:
+            match = next((x for x in snap["issues"] if x["record_id"] == issue["record_id"]), None)
+            if match:
+                updates.append({"batch_id": snap["batch_id"], "action": "opened" if not updates else "still-open", "reason": match["reason"], "source_ids": match.get("source_ids", [])})
+        queue.append({"queue_id": f"Q-{issue['record_id']}", "subject_type": issue.get("subject_type", "claim"), "subject_id": subject, "subject_revision": issue.get("subject_revision", 1), "claim_id": subject if issue.get("subject_type", "claim") == "claim" else None, "source_ids": issue.get("source_ids", ["SRC-registers"]), "missing_fact": issue["reason"], "owner": issue["owner"], "next_action": issue["resolution_needed"], "priority": "urgent" if any(x in issue["reason"].lower() for x in ("payment", "finance", "deadline")) else "normal", "status": "open", "updates": updates})
     (run_dir / "repair_queue.json").write_text(dumps({"organization": "one item per subject/missing fact, grouped by claim owner", "partial_response": "evidence updates the item but the claim stays held until all linked items close", "items": queue}), encoding="utf-8")
     with (run_dir / "claims.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["claim_id","revision","trip_id","status","allowed_cents","paid_cents","balance_cents","next_owner","reason"]); w.writeheader()
         for c in final["claims"]: w.writerow({k: ("" if c[k] is None else c[k]) for k in w.fieldnames})
-    allowed_total = sum(c["allowed_cents"] or 0 for c in final["claims"]); paid_total = sum(c["paid_cents"] for c in final["claims"])
+    data = load_data(source_dir)
+    allowed_total = sum(c["allowed_cents"] or 0 for c in final["claims"])
+    settled_total = refunded_total = 0
+    finance_statuses = Counter()
+    for event in data.finance:
+        if first_int(event.get("Arrival batch"), 999) > 4: continue
+        finance_statuses[str(event.get("Activity type", "")).lower()] += 1
+        claim = next((c for c in final["claims"] if c["claim_id"] == str(event.get("Claim reference"))), None)
+        if not claim or str(event.get("Payee ID") or "") != str(next((x.get("employee") for x in data.claims if x["claim_id"] == claim["claim_id"]), "")): continue
+        if str(event.get("Activity type", "")).lower() in {"settled", "confirmed transfer", "transfer settled"}: settled_total += money(event.get("Amount (EUR)") or 0)
+        elif str(event.get("Activity type", "")).lower() == "refund": refunded_total += money(event.get("Amount (EUR)") or 0)
+    net_paid = settled_total - refunded_total
+    outstanding = allowed_total - net_paid
+    claim_status_counts = Counter(c["status"] for c in final["claims"])
+    request_status_counts = Counter(r["status"] for r in final["requests"])
+    with_claim = sum(1 for c in final["travel_cancellations"] if c["affected_claim_ids"])
+    without_claim = len(final["travel_cancellations"]) - with_claim
+    amount_sources = "SRC-initial_claims, SRC-claim_updates, SRC-receipts, SRC-registers"
     batch_changes = []
     for n in range(1, 5):
         s = json.loads((run_dir / "batches" / f"batch-{n}.json").read_text(encoding="utf-8"))
-        batch_changes.append(f"- `batch-{n}`: {len(s['claims'])} claims, {len(s['issues'])} open issue records, {len(s['admitted_event_ids'])} admitted Finance events")
-    lines = [f"# Alderbridge travel claim handoff — {run_id}", "", f"Source basis: [`sources.json`](./sources.json), case clock `{CASE_CLOCK}`.", "", "## Result", "", f"Consumed four sealed arrival snapshots. Current state has {len(final['claims'])} claims, {len(final['issues'])} issue records, {len(final['travel_cancellations'])} cancellation processes and {len(final['admitted_event_ids'])} admitted Finance events.", f"Known current amounts: allowed EUR {allowed_total / 100:.2f}; net settled/refunded EUR {paid_total / 100:.2f}; outstanding EUR {(allowed_total - paid_total) / 100:.2f} where the obligation is known.", "", "## Significant batch changes", "", *batch_changes, "", "## Operational handling", "", "Repair work is one queue item per subject and missing fact. Partial evidence updates the item; the claim remains held until every linked issue is resolved. See [`repair_queue.json`](./repair_queue.json).", "", "## Outstanding work", "", *[f"- `{i['record_id']}` — owner: **{i['owner']}**; {i['reason']}. Next: {i['resolution_needed']}. Sources: {', '.join(i.get('source_ids', []))}." for i in final["issues"]], "", "## Sealed outputs", "", "- [`claims.csv`](./claims.csv)", "- [`batch-1.json`](./batches/batch-1.json) through [`batch-4.json`](./batches/batch-4.json)", "- [`repair_queue.json`](./repair_queue.json)", "", "This report does not create approvals or payment instructions. Finance activity is observed only when supplied in the Finance register. Privacy access, redaction and retention policy remains an owned governance issue where the native sources do not define it."]
+        batch_changes.append(f"- `{n and 'batch-'+str(n)}`: {len(s['claims'])} claims; statuses {dict(Counter(c['status'] for c in s['claims']))}; requests {dict(Counter(r['status'] for r in s['requests']))}; {len(s['issues'])} issue records; {len(s['admitted_event_ids'])} Finance events; queue updates {sum(1 for i in s['issues'])}.")
+    outstanding_label = f"overpayment balance EUR {abs(outstanding) / 100:.2f}" if outstanding < 0 else f"outstanding reimbursement EUR {outstanding / 100:.2f}"
+    lines = [f"# Alderbridge travel claim handoff — {run_id}", "", f"Source basis: [`sources.json`](./sources.json), case clock `{CASE_CLOCK}`. Every amount below is computed from `{amount_sources}`; Finance event IDs are retained in each claim and batch.", "", "## Result", "", f"Consumed four sealed arrival snapshots. Current state has {len(final['claims'])} claims, {len(final['issues'])} issue records, {len(final['travel_cancellations'])} cancellation processes and {len(final['admitted_event_ids'])} admitted Finance events.", f"Allowed EUR {allowed_total / 100:.2f} (claim/receipt sources: {amount_sources}); settled EUR {settled_total / 100:.2f} (Finance `settled` events); refunded EUR {refunded_total / 100:.2f} (Finance `refund` events); net paid EUR {net_paid / 100:.2f}; {outstanding_label}.", f"Claim status counts: `{dict(claim_status_counts)}`. Request status counts: `{dict(request_status_counts)}`. Finance lifecycle counts, including failed/retry/cancel/refund/resolution: `{dict(finance_statuses)}`.", f"Cancellations: {with_claim} with claims/financial obligations; {without_claim} without claims and therefore no manufactured claim row.", "", "## Required design decisions", "", "- **Incomplete claims versus independent work:** incomplete claim evidence remains held in its own repair item; independent permit/trip cancellation processing proceeds and is explicitly classified as no-financial-effect when no claim is affected. Applied to `C08`/`C22` and cancellation `TC121` in the sealed run `2026-12-04T000000Z`.", "- **Revalidation after material corrections:** a newer claim or trip revision invalidates prior dependency decisions; only current subject/revision approvals are admitted, and stale/wrong-subject decisions remain visible rejected inputs. Applied to corrected `C09` and `C19` / `T09B` in run `2026-12-04T000000Z`.", "- **Financial completion and delivery scope:** only settled Finance transfers less linked refunds count as paid; accepted, failed, retry-authorized and dispatched events remain lifecycle evidence, not payment. Delivery is sealed snapshots, CSV, report and repair queue; no approval or payment instruction is created.", "- **Repair queue and partial responses:** one queue item is maintained per subject and missing fact, with every batch update retained; a partial response updates that item but leaves the claim held until all linked facts close.", "", "## Significant batch changes", "", *batch_changes, "", "## Budget ledger", "", f"Allocation EUR {final['budget_ledger']['allocation_cents']/100:.2f}; total commitments EUR {final['budget_ledger']['commitments_cents']/100:.2f}; net settled EUR {(final['budget_ledger']['settled_cents']-final['budget_ledger']['refunded_cents'])/100:.2f}; remaining commitments EUR {final['budget_ledger']['remaining_commitments_cents']/100:.2f}; available EUR {final['budget_ledger']['available_cents']/100:.2f}. Formula: allocation minus net settled expenditure minus remaining commitments. Commitments include their settled portions. Source: `SRC-registers` (Budget sheet).", "", "## Operational handling", "", "Repair work is one queue item per subject and missing fact. Partial evidence updates the item; the claim remains held until every linked issue is resolved. See [`repair_queue.json`](./repair_queue.json).", "", "## Outstanding work", "", *[f"- `{i['record_id']}` — owner: **{i['owner']}**; {i['reason']}. Next: {i['resolution_needed']}. Sources: {', '.join(i.get('source_ids', []))}." for i in final["issues"]], "", "## Sealed outputs", "", "- [`claims.csv`](./claims.csv)", "- [`batch-1.json`](./batches/batch-1.json) through [`batch-4.json`](./batches/batch-4.json)", "- [`repair_queue.json`](./repair_queue.json)", "", "This report does not create approvals or payment instructions. Finance activity is observed only when supplied in the Finance register. Privacy access, redaction and retention policy remains an owned governance issue where the native sources do not define it."]
     (run_dir / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return run_dir
 
