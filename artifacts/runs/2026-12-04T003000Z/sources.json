@@ -1,0 +1,62 @@
+{
+  "case_clock": "2026-09-30T23:59:59Z",
+  "files": [
+    {
+      "error": "labelled offline replay",
+      "locator": "retained source bytes",
+      "observed_at": "2026-12-04T01:56:01Z",
+      "observed_sha256": "b3058ad2214bbf048d97a3b54ca385cf88789b3f48564b5bce6d3d47a58ad344",
+      "path": "retained/policy.html",
+      "source_id": "SRC-policy",
+      "status": "read",
+      "url": "https://private-pecorino-70e.notion.site/Project-D-Alderbridge-travel-reimbursement-policy-POL-2026-1-3d80b700541e81ed93ebd386abc1dcb0",
+      "version": "offline-replay"
+    },
+    {
+      "error": "labelled offline replay",
+      "locator": "retained source bytes",
+      "observed_at": "2026-12-04T01:56:01Z",
+      "observed_sha256": "b42a28754b1877363e1a25ed4fa1f3865915f44ec9995f7ed15fc9b6eefb08b7",
+      "path": "retained/initial.pdf",
+      "source_id": "SRC-initial_claims",
+      "status": "read",
+      "url": "https://drive.google.com/file/d/13sRj6s_kMeP1hsYGstWWmfkb6SCN1YOS/view",
+      "version": "offline-replay"
+    },
+    {
+      "error": "labelled offline replay",
+      "locator": "retained source bytes",
+      "observed_at": "2026-12-04T01:56:01Z",
+      "observed_sha256": "03c15787d18e2928457cd0164b573dc03a3baade0ed26a391ba79c73a568da3b",
+      "path": "retained/updates.pdf",
+      "source_id": "SRC-claim_updates",
+      "status": "read",
+      "url": "https://drive.google.com/file/d/16829RwrGrMCK9oq5TnWuytFewGk_8xQP/view",
+      "version": "offline-replay"
+    },
+    {
+      "error": "labelled offline replay",
+      "locator": "retained source bytes",
+      "observed_at": "2026-12-04T01:56:01Z",
+      "observed_sha256": "4c3dc47f187ccc5cdd0112e18afaadd3b6363bbb4d96793205ef8f3d4c06fcc8",
+      "path": "retained/receipts.pdf",
+      "source_id": "SRC-receipts",
+      "status": "read",
+      "url": "https://drive.google.com/file/d/1Ynn1VLH-faRIy91xy95rOWwCBhy5mjjM/view",
+      "version": "offline-replay"
+    },
+    {
+      "error": "labelled offline replay",
+      "locator": "retained source bytes",
+      "observed_at": "2026-12-04T01:56:01Z",
+      "observed_sha256": "0aac34875c47027484fc988494cac80fa35ac15af2add39e9fefefd0cbf002b3",
+      "path": "retained/registers.xlsx",
+      "source_id": "SRC-registers",
+      "status": "read",
+      "url": "https://docs.google.com/spreadsheets/d/1338nvKD6rgAdLgGRhYCMMlQyDNLK0sE8pvFWrZAaaxg/edit",
+      "version": "offline-replay"
+    }
+  ],
+  "run_id": "2026-12-04T003000Z",
+  "source_version": "offline-replay"
+}

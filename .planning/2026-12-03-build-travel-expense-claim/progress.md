@@ -26,6 +26,7 @@
 - Added regression coverage for calendar-month deadline clamping and policy caps; the suite now reports 5 passing tests.
 - The skill quick validator could not run because the configured environment lacks PyYAML; the pinned security scanner is still unavailable without user-approved installation. Existing manual static review and exact-secret scans remain clean.
 - Continued score improvement by parsing all expense lines in each claim revision, aggregating multi-line obligations, checking Finance payee identity before counting settlement/refunds, and binding cancellation repair issues to cancellation subjects. The local Python executable currently fails before startup with `xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools), missing xcrun at: /Library/Developer/CommandLineTools/usr/bin/xcrun`, so post-edit tests/replay remain pending until a working interpreter is available.
+- Implemented the evidence-handoff pass: final reports now include source access/limitation scope, case-level branch evidence, per-batch queue history, reconciliation assertions, dynamic run references, and explicit final handoff commands. Generated final sealed replay `2026-12-04T003000Z`.
 - Fixed verification setup and test collection: installed `jsonschema`/`pytest` for the system interpreter, registered the dynamically loaded test module in `sys.modules` for Python 3.9 dataclass compatibility, and generated a new sealed offline replay `2026-12-04T002000Z`.
 - Applied the 2026-12-04 interview adjustments: budget availability now uses allocation minus net settled expenditure minus remaining commitments; Finance matching requires exact request/currency/obligation linkage; duplicate obligations are held; exceptions require scoped Finance resolution; permit approvals must be strictly before commitment; and request rows remain visible after claim closure.
 - Added two regression tests and generated/verified fresh sealed replay `2026-12-04T011600Z`.
@@ -44,6 +45,7 @@
 | Focused regression suite after verification fix | all tests pass | 6 passed | pass |
 | New sealed replay verification | four snapshots, schema/source/predecessor/cancellation checks | verified `2026-12-04T002000Z` | pass |
 | Multi-line source cases | preserve all lines and aggregate supported totals | C27/C120 have 2 lines and totals EUR 35.00/EUR 75.00; C116 remains held with 2 lines | pass |
+| Evidence-rich final report | source scope, case matrix, queue views, reconciliation checks, dynamic run references | present in `2026-12-04T003000Z/report.md`; 7 reconciliation checks pass | pass |
 | Interview adjustment suite | verify exact matching and strict permit timing | 8 passed | pass |
 | Interview adjustment replay | verify corrected budget, request lifecycle, duplicate and exception handling | verified `2026-12-04T011600Z`; budget available EUR 15,000.00; request statuses settled 103, accepted 9, cancelled 1 | pass |
 

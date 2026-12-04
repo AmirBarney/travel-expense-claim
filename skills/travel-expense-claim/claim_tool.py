@@ -594,6 +594,91 @@ def validate_snapshot(snap: dict[str, Any]) -> list[str]:
         errors.extend(f"{t.get('cancellation_id')}: unknown issue {x}" for x in t.get("issue_record_ids", []) if x not in issue_ids)
     return errors
 
+CASE_EVIDENCE = {
+    "C01": "overpayment hold and Finance reconciliation",
+    "C02": "director threshold and missing-authority hold",
+    "C08": "missing evidence while independent work continues",
+    "C09": "trip correction and current-revision revalidation",
+    "C12": "late-filing exception correction",
+    "C14": "human rejection",
+    "C18": "correction during cancellation/Finance wait",
+    "C19": "correction with cancellation and refund resolution",
+    "C21": "human return",
+    "C22": "missing FX evidence",
+    "C23": "missing destination/category cap",
+    "C114": "partial multi-line evidence",
+    "C116": "multi-line claim with missing FX",
+    "C120": "ordinary multi-line reimbursed path",
+    "C121": "permit cancellation and supported residual cost",
+    "TC018": "confirmed trip cancellation without financial effect",
+    "TC019": "confirmed trip cancellation with Finance resolution",
+    "TC121": "permit cancellation with unresolved Finance disposition",
+    "TC122": "independent trip cancellation without a claim",
+}
+
+def evidence_matrix(snapshots: list[dict[str, Any]], run_id: str) -> list[str]:
+    claims = {}
+    for batch_number, snapshot in enumerate(snapshots, 1):
+        for claim in snapshot["claims"]:
+            claims[claim["claim_id"]] = (batch_number, claim)
+    cancellations = {}
+    for batch_number, snapshot in enumerate(snapshots, 1):
+        for cancellation in snapshot["travel_cancellations"]:
+            cancellations[cancellation["cancellation_id"]] = (batch_number, cancellation)
+    lines = [
+        "| Subject | Branch demonstrated | Latest batch | Result | Evidence |",
+        "|---|---|---:|---|---|",
+    ]
+    for subject, branch in CASE_EVIDENCE.items():
+        if subject.startswith("TC"):
+            item = cancellations.get(subject)
+            if not item: continue
+            batch, record = item
+            result = f"{record['status']}/{record['financial_status']}"
+            evidence = ", ".join(record.get("admitted_cancellation_event_ids", [])) or "cancellation record"
+        else:
+            item = claims.get(subject)
+            if not item: continue
+            batch, record = item
+            result = record["status"]
+            source_ids = sorted({source_id for line in record.get("lines", []) for source_id in line.get("source_ids", [])})
+            evidence = ", ".join(source_ids) or "snapshot claim record"
+        lines.append(f"| `{subject}` | {branch} | [`batch-{batch}.json`](./batches/batch-{batch}.json) | `{result}` | `{evidence}`; run `{run_id}` |")
+    return lines
+
+def source_access_table(run_dir: Path) -> list[str]:
+    manifest = json.loads((run_dir / "sources.json").read_text(encoding="utf-8"))
+    lines = [
+        "| Source | Status | Retained path/hash | Native URL | Affected scope or limitation |",
+        "|---|---|---|---|---|",
+    ]
+    for source in manifest.get("files", []):
+        retained = f"`{source.get('path')}` / `{source.get('observed_sha256')}`" if source.get("path") else "unavailable bytes"
+        limitation = source.get("error") or "usable retained bytes; full relevant content bound by hash"
+        lines.append(f"| `{source.get('source_id')}` | `{source.get('status')}` | {retained} | {source.get('url')} | {limitation} |")
+    return lines
+
+def reconciliation_checks(run_dir: Path, final: dict[str, Any], snapshots: list[dict[str, Any]], queue: list[dict[str, Any]]) -> list[str]:
+    with (run_dir / "claims.csv").open(newline="", encoding="utf-8") as handle:
+        csv_rows = list(csv.DictReader(handle))
+    snapshot_claims = {claim["claim_id"]: claim for claim in final["claims"]}
+    csv_claims = {row["claim_id"]: row for row in csv_rows}
+    cancellation_ids = {event_id for cancellation in final["travel_cancellations"] for event_id in cancellation.get("admitted_cancellation_event_ids", [])}
+    issue_ids = {issue["record_id"] for issue in final["issues"]}
+    referenced_issue_ids = {issue_id for cancellation in final["travel_cancellations"] for issue_id in cancellation.get("issue_record_ids", [])}
+    source = json.loads((run_dir / "sources.json").read_text(encoding="utf-8"))
+    source_hashes_ok = all(f.get("status") != "read" or sha(run_dir / str(f["path"])) == f.get("observed_sha256") for f in source.get("files", []))
+    checks = [
+        ("claims.csv claim IDs equal final snapshot", set(csv_claims) == set(snapshot_claims)),
+        ("claims.csv allowed totals equal final snapshot", sum(int(row["allowed_cents"] or 0) for row in csv_rows) == sum(claim["allowed_cents"] or 0 for claim in final["claims"])),
+        ("all cancellation issue references resolve", referenced_issue_ids <= issue_ids),
+        ("Finance admitted events exclude cancellation events", not (set(final["admitted_event_ids"]) & cancellation_ids)),
+        ("all retained source hashes match sources.json", source_hashes_ok),
+        ("queue subjects have batch observations", all(item["updates"] for item in queue)),
+        ("four batch snapshots are present", len(snapshots) == 4),
+    ]
+    return [f"- **{'PASS' if passed else 'FAIL'}** — {label}" for label, passed in checks]
+
 def process(run_id: str, source_dir: Path, offline: bool) -> Path:
     run_dir = ROOT / "artifacts" / "runs" / run_id
     if run_dir.exists(): raise RuntimeError(f"refusing to overwrite sealed run: {run_dir}")
@@ -639,12 +724,20 @@ def process(run_id: str, source_dir: Path, offline: bool) -> Path:
     with_claim = sum(1 for c in final["travel_cancellations"] if c["affected_claim_ids"])
     without_claim = len(final["travel_cancellations"]) - with_claim
     amount_sources = "SRC-initial_claims, SRC-claim_updates, SRC-receipts, SRC-registers"
+    source_manifest_data = json.loads((run_dir / "sources.json").read_text(encoding="utf-8"))
     batch_changes = []
+    queue_views = ["| Batch | Issue records | Queue observations |", "|---|---:|---:|"]
     for n in range(1, 5):
         s = json.loads((run_dir / "batches" / f"batch-{n}.json").read_text(encoding="utf-8"))
-        batch_changes.append(f"- `{n and 'batch-'+str(n)}`: {len(s['claims'])} claims; statuses {dict(Counter(c['status'] for c in s['claims']))}; requests {dict(Counter(r['status'] for r in s['requests']))}; {len(s['issues'])} issue records; {len(s['admitted_event_ids'])} Finance events; queue updates {sum(1 for i in s['issues'])}.")
+        batch_id = f"batch-{n}"
+        batch_changes.append(f"- [`{batch_id}.json`](./batches/{batch_id}.json): {len(s['claims'])} claims; statuses `{dict(Counter(c['status'] for c in s['claims']))}`; requests `{dict(Counter(r['status'] for r in s['requests']))}`; {len(s['issues'])} issue records; {len(s['admitted_event_ids'])} Finance events.")
+        queue_views.append(f"| [`{batch_id}.json`](./batches/{batch_id}.json) | {len(s['issues'])} | {len(s['issues'])} |")
+    queue_history = ["| Queue item | Batch observations | Current owner/status |", "|---|---|---|"]
+    for item in queue:
+        observations = ", ".join(f"{update['batch_id']}:{update['action']}" for update in item["updates"])
+        queue_history.append(f"| `{item['queue_id']}` / `{item['subject_id']}` | {observations} | {item['owner']} / {item['status']} |")
     outstanding_label = f"overpayment balance EUR {abs(outstanding) / 100:.2f}" if outstanding < 0 else f"outstanding reimbursement EUR {outstanding / 100:.2f}"
-    lines = [f"# Alderbridge travel claim handoff — {run_id}", "", f"Source basis: [`sources.json`](./sources.json), case clock `{CASE_CLOCK}`. Every amount below is computed from `{amount_sources}`; Finance event IDs are retained in each claim and batch.", "", "## Result", "", f"Consumed four sealed arrival snapshots. Current state has {len(final['claims'])} claims, {len(final['issues'])} issue records, {len(final['travel_cancellations'])} cancellation processes and {len(final['admitted_event_ids'])} admitted Finance events.", f"Allowed EUR {allowed_total / 100:.2f} (claim/receipt sources: {amount_sources}); settled EUR {settled_total / 100:.2f} (Finance `settled` events); refunded EUR {refunded_total / 100:.2f} (Finance `refund` events); net paid EUR {net_paid / 100:.2f}; {outstanding_label}.", f"Claim status counts: `{dict(claim_status_counts)}`. Request status counts: `{dict(request_status_counts)}`. Finance lifecycle counts, including failed/retry/cancel/refund/resolution: `{dict(finance_statuses)}`.", f"Cancellations: {with_claim} with claims/financial obligations; {without_claim} without claims and therefore no manufactured claim row.", "", "## Required design decisions", "", "- **Incomplete claims versus independent work:** incomplete claim evidence remains held in its own repair item; independent permit/trip cancellation processing proceeds and is explicitly classified as no-financial-effect when no claim is affected. Applied to `C08`/`C22` and cancellation `TC121` in the sealed run `2026-12-04T000000Z`.", "- **Revalidation after material corrections:** a newer claim or trip revision invalidates prior dependency decisions; only current subject/revision approvals are admitted, and stale/wrong-subject decisions remain visible rejected inputs. Applied to corrected `C09` and `C19` / `T09B` in run `2026-12-04T000000Z`.", "- **Financial completion and delivery scope:** only settled Finance transfers less linked refunds count as paid; accepted, failed, retry-authorized and dispatched events remain lifecycle evidence, not payment. Delivery is sealed snapshots, CSV, report and repair queue; no approval or payment instruction is created.", "- **Repair queue and partial responses:** one queue item is maintained per subject and missing fact, with every batch update retained; a partial response updates that item but leaves the claim held until all linked facts close.", "", "## Significant batch changes", "", *batch_changes, "", "## Budget ledger", "", f"Allocation EUR {final['budget_ledger']['allocation_cents']/100:.2f}; total commitments EUR {final['budget_ledger']['commitments_cents']/100:.2f}; net settled EUR {(final['budget_ledger']['settled_cents']-final['budget_ledger']['refunded_cents'])/100:.2f}; remaining commitments EUR {final['budget_ledger']['remaining_commitments_cents']/100:.2f}; available EUR {final['budget_ledger']['available_cents']/100:.2f}. Formula: allocation minus net settled expenditure minus remaining commitments. Commitments include their settled portions. Source: `SRC-registers` (Budget sheet).", "", "## Operational handling", "", "Repair work is one queue item per subject and missing fact. Partial evidence updates the item; the claim remains held until every linked issue is resolved. See [`repair_queue.json`](./repair_queue.json).", "", "## Outstanding work", "", *[f"- `{i['record_id']}` — owner: **{i['owner']}**; {i['reason']}. Next: {i['resolution_needed']}. Sources: {', '.join(i.get('source_ids', []))}." for i in final["issues"]], "", "## Sealed outputs", "", "- [`claims.csv`](./claims.csv)", "- [`batch-1.json`](./batches/batch-1.json) through [`batch-4.json`](./batches/batch-4.json)", "- [`repair_queue.json`](./repair_queue.json)", "", "This report does not create approvals or payment instructions. Finance activity is observed only when supplied in the Finance register. Privacy access, redaction and retention policy remains an owned governance issue where the native sources do not define it."]
+    lines = [f"# Alderbridge travel claim handoff — {run_id}", "", f"Source basis: [`sources.json`](./sources.json), case clock `{CASE_CLOCK}`, source version `{source_manifest_data.get('source_version')}`. Every amount below is computed from `{amount_sources}`; Finance event IDs are retained in each claim and batch.", "", "## Result", "", f"Consumed four sealed arrival snapshots. Current state has {len(final['claims'])} claims, {len(final['issues'])} issue records, {len(final['travel_cancellations'])} cancellation processes and {len(final['admitted_event_ids'])} admitted Finance events.", f"Allowed EUR {allowed_total / 100:.2f} (claim/receipt sources: {amount_sources}); settled EUR {settled_total / 100:.2f} (Finance `settled` events); refunded EUR {refunded_total / 100:.2f} (Finance `refund` events); net paid EUR {net_paid / 100:.2f}; {outstanding_label}.", f"Claim status counts: `{dict(claim_status_counts)}`. Request status counts: `{dict(request_status_counts)}`. Finance lifecycle counts, including failed/retry/cancel/refund/resolution: `{dict(finance_statuses)}`.", f"Cancellations: {with_claim} with claims/financial obligations; {without_claim} without claims and therefore no manufactured claim row.", "", "## Source access and scope", "", "The table distinguishes fresh native capture from labelled offline replay. An unavailable source is not treated as complete evidence; its affected scope remains an owned limitation.", *source_access_table(run_dir), "", "## Required design decisions", "", f"- **Incomplete claims versus independent work:** incomplete claim evidence remains held in its own repair item; independent permit/trip cancellation processing proceeds and is explicitly classified as no-financial-effect when no claim is affected. Applied to `C08`/`C22` and cancellation `TC121` in sealed run `{run_id}`.", f"- **Revalidation after material corrections:** a newer claim or trip revision invalidates prior dependency decisions; only current subject/revision approvals are admitted, and stale/wrong-subject decisions remain visible rejected inputs. Applied to corrected `C09`, `C12`, `C18`, `C19`, and `C121` in run `{run_id}`.", "- **Financial completion and delivery scope:** only settled Finance transfers less linked refunds count as paid; accepted, failed, retry-authorized and dispatched events remain lifecycle evidence, not payment. Delivery is sealed snapshots, CSV, report and repair queue; no approval or payment instruction is created.", "- **Repair queue and partial responses:** one queue item is maintained per subject and missing fact, with every batch observation retained; a partial response updates that item but leaves the claim held until all linked facts close.", "", "## Case and branch evidence", "", "The following matrix is the compact case-level evidence index for the ordinary path and material exceptions; each row links to the sealed batch that produced the result.", *evidence_matrix(snapshots, run_id), "", "## Significant batch changes", "", *batch_changes, "", "## Repair queue views", "", *queue_views, "", *queue_history, "", "## Reconciliation checks", "", *reconciliation_checks(run_dir, final, snapshots, queue), "", "## Budget ledger", "", f"Allocation EUR {final['budget_ledger']['allocation_cents']/100:.2f}; total commitments EUR {final['budget_ledger']['commitments_cents']/100:.2f}; net settled EUR {(final['budget_ledger']['settled_cents']-final['budget_ledger']['refunded_cents'])/100:.2f}; remaining commitments EUR {final['budget_ledger']['remaining_commitments_cents']/100:.2f}; available EUR {final['budget_ledger']['available_cents']/100:.2f}. Formula: allocation minus net settled expenditure minus remaining commitments. Commitments include their settled portions. Source: `SRC-registers` (Budget sheet).", "", "## Operational handling", "", "Repair work is one queue item per subject and missing fact. Partial evidence updates the item; the claim remains held until every linked issue is resolved. See [`repair_queue.json`](./repair_queue.json).", "", "## Outstanding work", "", *[f"- `{i['record_id']}` — owner: **{i['owner']}**; {i['reason']}. Next: {i['resolution_needed']}. Sources: {', '.join(i.get('source_ids', []))}." for i in final["issues"]], "", "## Sealed outputs", "", "- [`claims.csv`](./claims.csv)", "- [`batch-1.json`](./batches/batch-1.json) through [`batch-4.json`](./batches/batch-4.json)", "- [`repair_queue.json`](./repair_queue.json)", "", "This report does not create approvals or payment instructions. Finance activity is observed only when supplied in the Finance register. Privacy access, redaction and retention policy remains an owned governance issue where the native sources do not define it."]
     (run_dir / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return run_dir
 

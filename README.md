@@ -39,6 +39,17 @@ For a deterministic replay of previously retained bytes:
   --source-dir artifacts/source-cache --offline-replay
 ```
 
+For the final assessed replay, use a new run ID and retain its exact report and verifier output:
+
+```sh
+RUN_ID=2026-12-04T003000Z
+.venv/bin/python skills/travel-expense-claim/claim_tool.py process \
+  --run-id "$RUN_ID" \
+  --source-dir artifacts/runs/2026-12-04T000100Z/retained \
+  --offline-replay
+.venv/bin/python skills/travel-expense-claim/claim_tool.py verify "artifacts/runs/$RUN_ID"
+```
+
 The processor emits four sealed snapshots, one per consumed arrival batch, plus `sources.json`, `claims.csv`, `repair_queue.json`, and `report.md`. It refuses to overwrite an existing run.
 
 Processing applies the source-derived controls: every expense line is evaluated before claim totals are aggregated; calendar-month filing deadlines, NL lodging/meals caps by documented units, exact Finance FX conversion, registered reviewer authority and outcome handling, international permit presence, payee-matched Finance lifecycle/refund/cancellation reconciliation, and correction handling. A rejected or returned human decision remains non-ready even when evidence is complete.
@@ -53,6 +64,8 @@ Run focused tests and the sealed-run verifier:
 ```
 
 The report is a partial-result handoff when evidence or authorized decisions are missing. Open repair items identify the subject, missing fact, owner and next action. Finance events are observations only; no payment is sent. A later correction or cancellation is represented in the later snapshot and does not rewrite history. Privacy access, redaction and retention rules remain an explicit governance issue where the supplied native sources do not define them.
+
+The generated report also contains the case/branch evidence matrix, native-source access and limitation table, per-batch repair-queue observations, reconciliation assertions, budget ledger, and links to the exact sealed snapshots. Use those sections when handing work to the facilitator or operations lead. The final handoff should state the exact commit ID, final run ID, report path, and Entire checkpoint/session references; do not substitute self-authored logs for capture records.
 
 ## Before you work
 

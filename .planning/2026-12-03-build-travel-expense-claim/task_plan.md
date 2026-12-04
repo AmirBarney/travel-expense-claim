@@ -66,6 +66,15 @@ Phase 6
 - [x] Add focused regression tests and verify a fresh sealed replay
 - **Status:** complete
 
+### Phase 9: Score Improvement — Evidence Handoff
+- [x] Add case-level ordinary-path and exception evidence matrix to the report
+- [x] Add native-source access and limitation table
+- [x] Add per-batch repair-queue observations and reconciliation assertions
+- [x] Replace stale hard-coded run references with the generated run ID
+- [x] Document exact final replay, verification, and handoff commands
+- [x] Run the focused tests and verify the final sealed replay
+- **Status:** complete
+
 ## Decisions Made
 | Decision | Rationale |
 |----------|-----------|
